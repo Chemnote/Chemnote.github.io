@@ -127,7 +127,16 @@ table.x tbody tr:last-child th,table.x tbody tr:last-child td{border-bottom:0}
 table.x td{font-family:var(--sans);font-size:17px;font-variant-numeric:tabular-nums;background:var(--result)}
 table.x td.blank{background:transparent}
 table.x td.ph{color:var(--faint)}
-/* 감독위원 날인: 값이 채워지면(.signed) 빨간 도장 서명 */
+/* 1. 흡광도 측정 — 공단 답안지 1번 짜임 (사선 칸 · 표준물질 묶음 · 미지시료 ①②③ + 감독확인) */
+table.sheetlike{table-layout:fixed}
+table.sheetlike th.diag{background:linear-gradient(to top right,transparent calc(50% - .8px),var(--muted) 50%,transparent calc(50% + .8px)),color-mix(in srgb,var(--accent) 13%,var(--sheet))}
+table.sheetlike td.cc{font-weight:700}
+table.sheetlike small{font-size:11px;font-weight:500;color:var(--muted)}
+table.sheetlike td.no{font-weight:700;color:var(--muted)}
+table.sheetlike td.ck small{display:block;font-size:10.5px}
+table.sheetlike td.sign[colspan] .seal+.seal{display:none}
+table.sheetlike .seal.s2{display:none} table.sheetlike.redone .seal.s2{display:inline-block}
+table.sheetlike #mtL2{font-weight:600}/* 감독위원 날인: 값이 채워지면(.signed) 빨간 도장 서명 */
 table.x td.sign{background:transparent;height:58px;padding-block:6px}
 .seal{display:inline-flex;align-items:center;justify-content:center;color:var(--muted);font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.03em;opacity:0;transition:opacity .2s}
 .measure.signed .seal{opacity:1}
@@ -480,41 +489,31 @@ html.embed .top{display:none}
       <div class="panel">
         <div class="panel-head"><h2>1. 흡광도 측정</h2><p class="dil-note" id="mtDil"></p></div>
         <div class="scroll">
-          <table class="x measure" id="measureTable">
+          <table class="x measure sheetlike" id="measureTable">
+            <colgroup><col style="width:13%"><col><col><col><col><col style="width:6%"><col style="width:15%"><col style="width:14%"></colgroup>
             <thead>
-              <tr>
-                <th>농도(ppm)</th>
-                <th>Blank</th>
-                <th>5</th>
-                <th>10</th>
-                <th>15</th>
-                <th>미지시료 (최종값)</th>
-              </tr>
+              <tr><th class="diag"></th><th colspan="4">표준물질</th><th colspan="3">미지시료</th></tr>
             </thead>
             <tbody>
               <tr>
-                <th>흡광도값</th>
-                <td class="ph" id="mtD">—</td>
-                <td class="ph" id="mtF">—</td>
-                <td class="ph" id="mtH">—</td>
-                <td class="ph" id="mtJ">—</td>
-                <td class="ph" id="mtL">—</td>
+                <th>농도</th>
+                <td class="cc">Blank</td><td class="cc">5 <small>ppm</small></td><td class="cc">10 <small>ppm</small></td><td class="cc">15 <small>ppm</small></td>
+                <td class="no">①</td><td class="ph" id="mtL">—</td><td class="sign ck"><small>감독확인</small><span class="seal">Chemnote</span></td>
               </tr>
               <tr>
-                <th>감독위원 날인</th>
-                <td class="sign"><span class="seal">Chemnote</span></td>
-                <td class="sign"><span class="seal">Chemnote</span></td>
-                <td class="sign"><span class="seal">Chemnote</span></td>
-                <td class="sign"><span class="seal">Chemnote</span></td>
-                <td class="sign"><span class="seal">Chemnote</span></td>
+                <th>흡광도</th>
+                <td class="ph" id="mtD">—</td><td class="ph" id="mtF">—</td><td class="ph" id="mtH">—</td><td class="ph" id="mtJ">—</td>
+                <td class="no">②</td><td id="mtL2"></td><td class="ck"><small>감독확인</small><span class="seal s2">Chemnote</span></td>
+              </tr>
+              <tr>
+                <th>감독확인</th>
+                <td class="sign" colspan="4"><span class="seal">Chemnote</span><span class="seal">Chemnote</span><span class="seal">Chemnote</span><span class="seal">Chemnote</span></td>
+                <td class="no">③</td><td></td><td class="ck"><small>감독확인</small></td>
               </tr>
               <tr class="cuv-row">
                 <th>큐벳 색</th>
-                <td><span class="mini-cuv"><b></b></span></td>
-                <td><span class="mini-cuv"><b></b></span></td>
-                <td><span class="mini-cuv"><b></b></span></td>
-                <td><span class="mini-cuv"><b></b></span></td>
-                <td><span class="mini-cuv"><b></b></span></td>
+                <td><span class="mini-cuv"><b></b></span></td><td><span class="mini-cuv"><b></b></span></td><td><span class="mini-cuv"><b></b></span></td><td><span class="mini-cuv"><b></b></span></td>
+                <td></td><td><span class="mini-cuv"><b></b></span></td><td></td>
               </tr>
             </tbody>
           </table>
@@ -805,11 +804,20 @@ html.embed .top{display:none}
       el.textContent = fmt(std[i], 3);
       el.classList.remove('ph');
     });
-    const mtL = $('#mtL');
-    mtL.textContent = fmt(absL, 3);
+    // 미지시료: 범위 밖이면 ① 값에 취소선 → 재측정 값은 ② 칸에 새로 적는다 (① 칸은 그대로 남김)
+    const mtL = $('#mtL'), mtL2 = $('#mtL2');
+    const redone = !!(swapped && meta.altInfo);
+    mtL.textContent = fmt(redone ? meta.altInfo.abs : absL, 3);
     mtL.classList.remove('ph', 'out', 'swap');
+    mtL2.textContent = '';
+    mtL2.classList.remove('swap');
+    $('#measureTable').classList.toggle('redone', redone);
     if (isOut) setTimeout(() => mtL.classList.add('out'), 300);
-    if (swapped) { void mtL.offsetWidth; mtL.classList.add('swap'); }
+    if (redone) {
+      mtL.classList.add('out');
+      mtL2.textContent = fmt(absL, 3);
+      void mtL2.offsetWidth; mtL2.classList.add('swap');
+    }
 
     const note = $('#mtDil');
     if (isOut) {
@@ -842,7 +850,8 @@ html.embed .top{display:none}
     });
     $('#mtDil').textContent = '';
     $('#mtDil').classList.remove('redil');
-    $('#measureTable').classList.remove('signed');
+    $('#measureTable').classList.remove('signed', 'redone');
+    $('#mtL2').textContent = '';
     $$('#measureTable .mini-cuv').forEach(c => { c.classList.remove('filled'); c.style.removeProperty('--a'); });
   }
 
@@ -993,12 +1002,22 @@ html.embed .top{display:none}
       if (unk && Math.abs(px(x) - px(unk.x)) < 34) continue;
       s += `<text class="t-sans" x="${px(x)}" y="${M.t+PH+20}" font-size="13.5" fill="var(--muted)" text-anchor="middle">${x}</text>`;
     }
-    for (let y=0; y<=YMAX+1e-9; y+=0.1) {
+    for (let k=0; k<=3; k++) { const y = k * 0.1;
       if (unk && Math.abs(py(y) - py(unk.y)) < 16) continue;
       s += `<text class="t-sans" x="${M.l-9}" y="${py(y)+5}" font-size="13.5" fill="var(--muted)" text-anchor="end">${y.toFixed(1)}</text>`;
     }
     s += `<text class="t-sans" x="${M.l+PW}" y="${M.t+PH+62}" font-size="14" font-weight="600" fill="var(--muted)" text-anchor="end">농도(ppm)</text>`;
-    s += `<text class="t-sans" x="${M.l-48}" y="${M.t-10}" font-size="14" font-weight="600" fill="var(--muted)" text-anchor="start">흡광도(A)</text>`;
+    {
+      const ch = ['흡', '광', '도', '(A)'], step = 19;
+      let top = M.t + 40;
+      const uy = unk ? py(unk.y) : -999;
+      if (uy > top - 18 && uy < top + step * ch.length) top = M.t + PH - 40 - step * ch.length;
+      ch.forEach((c, i) => { s += `<text class="t-sans" x="22" y="${top + i * step}" font-size="14" font-weight="600" fill="var(--muted)" text-anchor="middle">${c}</text>`; });
+    }
+    // 축 끝 화살표 (세로축 위, 가로축 오른쪽) — 다른 색으로
+    const AC = '#e5484d';
+    s += `<line x1="${M.l}" y1="${M.t}" x2="${M.l}" y2="${M.t-18}" stroke="${AC}" stroke-width="1.6"/><path d="M${M.l-5} ${M.t-12} L${M.l} ${M.t-22} L${M.l+5} ${M.t-12}" fill="none" stroke="${AC}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+    s += `<line x1="${M.l+PW}" y1="${M.t+PH}" x2="${M.l+PW+18}" y2="${M.t+PH}" stroke="${AC}" stroke-width="1.6"/><path d="M${M.l+PW+12} ${M.t+PH-5} L${M.l+PW+22} ${M.t+PH} L${M.l+PW+12} ${M.t+PH+5}" fill="none" stroke="${AC}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
     return s;
   }
 
@@ -1045,7 +1064,7 @@ html.embed .top{display:none}
       s += `<circle cx="${px(x)}" cy="${py(y)}" r="5" fill="var(--ink)"/>`;
       const anchor = i === 3 ? 'end' : 'start';
       const dx = i === 3 ? -9 : 9;
-      s += `<text class="t-sans" x="${px(x)+dx}" y="${py(y)-9}" font-size="13" fill="var(--muted)" text-anchor="${anchor}">(${x}, ${y.toFixed(3)})</text>`;
+      if (i > 0) s += `<text class="t-sans" x="${px(x)+dx}" y="${py(y)-9}" font-size="13" fill="var(--muted)" text-anchor="${anchor}">(${x}, ${y.toFixed(3)})</text>`; // 원점 (0, 0.000) 표시는 뺀다
     });
 
     s += axesSVG(inRange ? { x: finalConc, y: finalAbs } : null);
@@ -1102,7 +1121,7 @@ html.embed .top{display:none}
     </div>
     <div class="sheet-row">
       <button class="btn primary" id="sheetBtn" type="button">답안지 PDF 다운로드</button>
-      <span>공단 답안지 양식(A4 3쪽)에 이번 결과를 채운 PDF입니다.</span>
+      <span>모의 답안지이므로 실제 답안지 양식과 다를 수 있습니다. 참고용으로만 활용하세요.</span>
     </div>`;
 
     body.innerHTML = html;
@@ -1119,75 +1138,85 @@ html.embed .top{display:none}
   document.addEventListener('keydown', toggleMask);
 
   // ---------- 답안지 다운로드 ----------
-  // 공단 답안지 양식(화학분석기능사_실기_답안지.html)에 이번 결과를 채워 A4 3쪽 HTML로 내려받는다.
+  // 공단 답안지 양식(화학분석기능사_실기_답안지.html)에 이번 결과를 채워 A4 2쪽 HTML로 내려받는다.
   // 유의사항: 검은색만, 측정값은 기기 표시값 그대로, 농도는 소수 둘째 자리·단위 포함,
   // 계산과정+답, 셋째 자리에서 반올림, 모든 문항 값 일치, 검량선은 일직선
   let lastSheet = null;
 
   function sheetGraphSVG(d) {
-    // 그래프용지 좌표 (mm): 가로 0~15 ppm → 14~171.5, 세로 0~0.3 A → 137~11
-    const X0 = 14, X1 = 171.5, Y0 = 137, Y1 = 11;
+    // 모눈 2.3 mm × 60칸 (정사각형). 가로 0~15 ppm (1칸 0.25), 세로 0~0.3 A (1칸 0.005)
+    // 모눈 폭 = 1번 표 폭(152 mm), 눈금 숫자는 표 왼쪽 바깥(18 mm)에 적는다
+    const NX = 75, NY = 60, C = 152 / 75, X0 = 18, Y1 = 9, X1 = X0 + C * NX, Y0 = Y1 + C * NY;   // 답안지 모눈: 큰 칸 = 작은 칸 5개 = 가로 1 ppm · 세로 0.025
     const gx = c => X0 + c / 15 * (X1 - X0), gy = a => Y0 - a / 0.3 * (Y0 - Y1);
     let g = '';
     const ln = (x1, y1, x2, y2, c, w, extra = '') => `<line x1="${x1.toFixed(2)}" y1="${y1.toFixed(2)}" x2="${x2.toFixed(2)}" y2="${y2.toFixed(2)}" stroke="${c}" stroke-width="${w}"${extra}/>`;
-    // 모눈: 가는선 2.1 mm, 중간선 10.5 mm, 굵은선(5 ppm·0.05 A)
-    for (let x = X0 + 2.1; x < X1 - 0.01; x += 2.1) if (Math.abs(((x - X0) / 10.5) - Math.round((x - X0) / 10.5)) > .01) g += ln(x, Y1, x, Y0, '#aaa', .09);
-    for (let y = Y0 - 2.1; y > Y1 + 0.01; y -= 2.1) if (Math.abs(((Y0 - y) / 10.5) - Math.round((Y0 - y) / 10.5)) > .01) g += ln(X0, y, X1, y, '#aaa', .09);
-    for (let k = 1; k < 15; k++) if (k % 5) g += ln(X0 + k * 10.5, Y1, X0 + k * 10.5, Y0, '#555', .18);
-    for (let k = 1; k < 12; k++) if (k % 2) g += ln(X0, Y0 - k * 10.5, X1, Y0 - k * 10.5, '#555', .18);
-    for (let k = 0; k <= 3; k++) g += ln(X0 + k * 52.5, Y1, X0 + k * 52.5, Y0, '#000', .32);
-    for (let k = 0; k <= 6; k++) g += ln(X0, Y0 - k * 21, X1, Y0 - k * 21, '#000', .32);
+    for (let k = 0; k <= NX; k++) { const big = k % 5 === 0; g += ln(X0 + k * C, Y1, X0 + k * C, Y0, big ? '#000' : '#999', big ? .28 : .1); }
+  for (let k = 0; k <= NY; k++) { const big = k % 5 === 0; g += ln(X0, Y0 - k * C, X1, Y0 - k * C, big ? '#000' : '#999', big ? .28 : .1); }
     g += ln(X0, Y1, X0, Y0, '#000', .5) + ln(X0, Y0, X1, Y0, '#000', .5);
 
     const ua = d.finalAbs, uc = d.finalConc;
     const inGraph = uc >= 0 && uc <= 15 && ua >= 0 && ua <= 0.3;
-    // 눈금 숫자 (미지시료 표시와 겹치는 것은 비움)
     [0, 5, 10, 15].forEach(c => {
-      g += ln(gx(c), Y0, gx(c), Y0 + 1.8, '#000', .35);
-      if (!(inGraph && Math.abs(gx(c) - gx(uc)) < 6)) g += `<text x="${gx(c).toFixed(2)}" y="143" text-anchor="middle">${c}</text>`;
+      g += ln(gx(c), Y0, gx(c), Y0 + 1.6, '#000', .35);
+      if (!(inGraph && Math.abs(gx(c) - gx(uc)) < 6)) g += `<text x="${gx(c).toFixed(2)}" y="${(Y0 + 5.4).toFixed(2)}" text-anchor="middle">${c}</text>`;
     });
     [0.1, 0.2, 0.3].forEach(a => {
-      g += ln(12.2, gy(a), 14, gy(a), '#000', .35);
-      if (!(inGraph && Math.abs(gy(a) - gy(ua)) < 4)) g += `<text x="11.5" y="${(gy(a) + 1.4).toFixed(2)}" text-anchor="end">${a.toFixed(1)}</text>`;
+      g += ln(X0 - 1.6, gy(a), X0, gy(a), '#000', .35);
+      if (!(inGraph && Math.abs(gy(a) - gy(ua)) < 4)) g += `<text x="${(X0 - 2.2).toFixed(2)}" y="${(gy(a) + 1.3).toFixed(2)}" text-anchor="end">${a.toFixed(1)}</text>`;
     });
-    g += `<text x="171.5" y="148.5" text-anchor="end">농도(ppm)</text><text x="12" y="6" text-anchor="start">흡광도(A)</text>`;
+    g += `<text x="${(X1 + 6).toFixed(2)}" y="${(Y0 + 1.3).toFixed(2)}" text-anchor="start">농도(ppm)</text>`;
+    // 세로축 이름: 흡광도(A) 를 한 글자씩 세로로 (미지시료 값 표시와 겹치면 아래쪽에)
+    {
+      const ch = ['흡', '광', '도', '(A)'], step = 4.6;
+      let top = Y1 + 14;
+      const py0 = inGraph ? gy(ua) : -99;
+      if (py0 > top - 4 && py0 < top + step * ch.length) top = Y0 - 14 - step * ch.length;
+      ch.forEach((c, i) => { g += `<text x="4.5" y="${(top + i * step).toFixed(2)}" text-anchor="middle" font-size="3.8">${c}</text>`; });
+    }
+    // 축 끝 화살표 (세로축 위 · 가로축 오른쪽)
+    g += ln(X0, Y1, X0, Y1 - 5, '#000', .5) + `<path d="M${(X0 - 1.3).toFixed(2)} ${(Y1 - 3).toFixed(2)} L${X0.toFixed(2)} ${(Y1 - 5.6).toFixed(2)} L${(X0 + 1.3).toFixed(2)} ${(Y1 - 3).toFixed(2)}" fill="none" stroke="#000" stroke-width=".5"/>`;
+    g += ln(X1, Y0, X1 + 4, Y0, '#000', .5) + `<path d="M${(X1 + 1.4).toFixed(2)} ${(Y0 - 1.3).toFixed(2)} L${(X1 + 4.6).toFixed(2)} ${Y0.toFixed(2)} L${(X1 + 1.4).toFixed(2)} ${(Y0 + 1.3).toFixed(2)}" fill="none" stroke="#000" stroke-width=".5"/>`;
 
-    // 검량선: 모든 점에 가까운 일직선 (최소제곱 직선을 용지 안에서 자름)
     const r = d.reg;
     let ax = 0, ay = r.intercept, bx = 15, by = r.slope * 15 + r.intercept;
     if (ay < 0) { ax = -r.intercept / r.slope; ay = 0; }
     if (by > 0.3) { bx = (0.3 - r.intercept) / r.slope; by = 0.3; }
     g += ln(gx(ax), gy(ay), gx(bx), gy(by), '#000', .45);
 
-    // 표준용액 점(·)과 (농도, 흡광도)
     [0, 5, 10, 15].forEach((c, i) => {
       const a = d.std[i];
       g += `<circle cx="${gx(c).toFixed(2)}" cy="${gy(a).toFixed(2)}" r="0.9" fill="#000"/>`;
+      if (i === 0) return;   // 원점은 좌표를 적지 않는다
       const right = i < 3;
       g += `<text x="${(gx(c) + (right ? 1.8 : -1.8)).toFixed(2)}" y="${(gy(a) - 2).toFixed(2)}" text-anchor="${right ? 'start' : 'end'}" font-size="3.3">(${c}, ${a.toFixed(3)})</text>`;
     });
 
-    // 미지시료: 세로축 화살표(→)와 값(용지 왼쪽) → 가로 점선 → 접점 → 세로 점선 → 가로축 아래 화살표(↑)와 농도
     if (inGraph) {
       const py = gy(ua), px = gx(uc);
       const dash = ' stroke-dasharray="1.6 1.1"';
       g += ln(X0, py, px, py, '#000', .3, dash) + ln(px, py, px, Y0, '#000', .3, dash);
-      g += `<text x="13.4" y="${(py + 1.3).toFixed(2)}" text-anchor="end" font-size="3.6" font-weight="700">(${ua.toFixed(3)})→</text>`;
-      g += `<text x="${px.toFixed(2)}" y="141.6" text-anchor="middle" font-size="4" font-weight="700">↑</text>`;
-      g += `<text x="${px.toFixed(2)}" y="146.4" text-anchor="middle" font-size="3.6" font-weight="700">(${uc.toFixed(2)})</text>`;
+      g += `<circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="0.9" fill="#000"/>`;   // 점선과 검량선이 만나는 점
+      g += `<text x="${(X0 - 0.6).toFixed(2)}" y="${(py + 1.2).toFixed(2)}" text-anchor="end" font-size="3.4" font-weight="700">(${ua.toFixed(3)})→</text>`;
+      g += `<text x="${px.toFixed(2)}" y="${(Y0 + 4.6).toFixed(2)}" text-anchor="middle" font-size="4" font-weight="700">↑</text>`;
+      g += `<text x="${px.toFixed(2)}" y="${(Y0 + 9).toFixed(2)}" text-anchor="middle" font-size="3.6" font-weight="700">(${uc.toFixed(2)})</text>`;
     }
-    // 모눈(157.5 mm)이 A4 가로 가운데에 오도록 좌우에 같은 26 mm 자리를 두고(왼쪽은 눈금·미지시료 값),
-    // 종이 폭 전체를 쓰는 칸 안에 가운데 놓는다. 음수 여백은 PDF 변환(html2canvas)에서 어긋나 쓰지 않는다.
-    return `<svg class="grid" viewBox="-12 0 209.5 150" style="display:block;width:209.5mm;height:150mm;margin:0 auto" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard Variable,Noto Sans KR,Malgun Gothic,sans-serif" font-size="3.8" fill="#000">${g}</svg>`;
+    const W = X1 + 24, H = Y0 + 13;   // 가로 15 + 132 + 5 = 152 mm = 1번 표 폭
+    return `<svg viewBox="0 0 ${W} ${H}" style="display:block;width:${W}mm;height:${H}mm" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard Variable,Noto Sans KR,Malgun Gothic,sans-serif" font-size="3.6" fill="#000">${g}</svg>`;
   }
 
   function buildAnswerSheet(d) {
     const seal = '<span class="sg">Chemnote</span> (인)';
+    const sealOnly = '<span class="sg">Chemnote</span> (인)';
     const std = d.std.map(v => v.toFixed(3));
     const firstRow = d.first
       ? `<tr><td class="fv">${d.first.abs.toFixed(3)}</td><td>${seal}</td><td></td><td>(인)</td></tr>`
       : `<tr><td></td><td>(인)</td><td></td><td>(인)</td></tr>`;
     const ratioRaw = isFinite(d.rawRatio) ? d.rawRatio.toFixed(3) : '—';
+    // 미지시료 ①②③: 범위를 벗어나 다시 희석했으면 ① = 처음 값, ② = 최종값
+    const ukv = d.first ? [d.first.abs.toFixed(3), d.finalAbs.toFixed(3)] : [d.finalAbs.toFixed(3)];
+    const uk = [0, 1, 2].map(i => ukv[i] !== undefined
+      ? `<td class="no">${'①②③'[i]}</td><td class="fv">${ukv[i]}</td><td class="ck">감독확인<br>${sealOnly}</td>`
+      : `<td class="no">${'①②③'[i]}</td><td></td><td class="ck">감독확인<br>(인)</td>`);
     return `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>화학분석기능사 실기 흡광도 검량선 연습 | Chemnote</title>
 <meta name="description" content="화학분석기능사 실기 KMnO₄ 표준용액 제조(메스피펫·부피 플라스크·큐벳) 과정을 애니메이션으로 보고, 흡광도로 검량선을 그려 미지시료 농도와 희석배수를 계산하는 무료 연습 도구.">
 <link rel="canonical" href="https://chemnote.github.io/absorbance/">
@@ -1233,84 +1262,86 @@ table.ab tr.in td,table.re td{white-space:nowrap}
 .guide ul{margin:0;padding-left:5mm}.guide li{font-size:9.6pt;line-height:1.55;margin:0.6mm 0}
 .guide b{font-weight:700}.guide .x{font-weight:700;text-decoration:underline}
 .guide table.mt td,.guide table.mt th{font-size:9pt;padding:1mm}.guide table.mt th{background:#f2f2f2;font-weight:600}
+.sheet h1{font-size:19pt;font-weight:700;letter-spacing:3px;margin:0 0 5mm}
+table.hd2{border:2px solid #000;margin-bottom:5mm} table.hd2 th{width:20mm;font-size:10.5pt;padding:2mm 1mm;white-space:nowrap} table.hd2 td{font-size:10.5pt}
+.sec{display:flex;align-items:flex-start;gap:4mm} .sbody{flex:1;min-width:0}
+.score{flex:none;width:20mm;border:1px solid #000;text-align:center;font-size:8.5pt;margin-top:5mm}
+.score.abs{position:absolute;right:0;top:-1mm;margin:0;background:#fff}
+.score span{display:block;border-bottom:1px solid #000;padding:.8mm 0}.score b{display:block;font-weight:400;border-bottom:1px solid #000;padding:.8mm 0}.score i{display:block;height:11mm}
+.box{border:2px solid #000;padding:2mm}
+table.ab2{table-layout:fixed} table.ab2 th,table.ab2 td{font-size:9pt;padding:1.2mm .5mm;height:9mm;white-space:nowrap;overflow:hidden} table.ab2 th{font-weight:500} table.ab2 th.lb{width:16mm} table.ab2 .sg{font-size:6.8pt} table.ab2 .fv{font-size:10pt}
+table.ab2 td.uv{text-align:left;padding-left:1.5mm}
+table.r4 th{font-weight:500;height:9mm}
+table.ab3{border:2px solid #000;table-layout:fixed}
+table.ab3 td{font-size:9.5pt;height:10mm;padding:1mm .5mm;white-space:nowrap}
+
+table.ab3 td.hh{height:8mm}
+table.ab3 td.no{font-size:10.5pt}
+table.ab3 td.ck{font-size:8pt;line-height:1.35}
+table.ab3 td.sgrow{font-size:9.5pt}
+table.ab3 td.nt{white-space:normal;text-align:left;font-size:9pt;line-height:1.5;height:auto;padding:1.5mm 2mm}
+table.ab3 .sg{font-size:7pt} table.ab3 .fv{font-size:10pt} table.ab3 small{font-size:8pt;font-weight:400}
+.fr{position:relative;margin-right:22mm}
+.fr .score{position:absolute;right:-21mm;top:4.5mm;margin:0;width:18mm;background:#fff}
+.fr .q{margin:4mm 0 2mm}
+table.ab3 td{font-size:9.5pt;height:8.5mm;padding:.8mm .4mm}
+table.ab3 td.diag{position:relative;padding:0}
+table.ab3 td.diag svg{position:absolute;left:0;top:0;width:100%;height:100%}
+table.ab3 td.ck{font-size:7.5pt;line-height:1.3}
+table.ab3 td.no{font-size:10pt}
+.gbox{margin-top:1mm}
+/* 쪽 왼쪽 18 mm 는 그래프 눈금 숫자 자리: 제목·표·그래프 모눈은 모두 18 mm 에서 시작 */
+.page.sheet{padding-left:0} .sheet>h1,.sheet>table.hd2,.sheet>.fr{margin-left:18mm} .sheet>.fr.g{margin-left:0} .sheet>.fr.g>.q{margin-left:18mm} .sheet>table.hd2{width:calc(100% - 18mm)}
+.frame{border:2px solid #000;margin-top:4mm;height:255mm}
+.frame .part{position:relative;padding:3mm 5mm}
+.frame .part .score{right:-21.5mm;top:3mm}
+.frame .p4{border-top:2px solid #000;margin-top:6mm;height:205mm;position:relative}
+.frame .calc{height:auto;margin:5mm 0 0 4mm}
+.frame .ans{position:absolute;left:9mm;bottom:12mm}
+.pno{position:absolute;left:0;right:0;bottom:9mm;text-align:center;font-size:10pt}
 @media print{body{background:#fff} .page{margin:0;box-shadow:none}}
 </style></head><body>
-<div class="page guide">
-<h1>수험자 필독 — 분광광도법 작업형</h1>
-<div class="src">공단 공개문제(2025.02.25.) 중 꼭 알아야 할 부분 발췌 · 시험시간 2시간</div>
-<h2>1. 해야 할 일 (요구사항)</h2>
-<ul>
-<li><b>Calibration</b> : 파장 <b>540 nm</b> 확인, 순수(희석용)로 <b>100 %T 또는 0.0000 A</b> 확인</li>
-<li><b>표준용액</b> : KMnO<sub>4</sub> 1000 ppm → <b>blank, 5, 10, 15 ppm</b>을 100 mL 부피플라스크로 제조 후 흡광도 측정 <span class="x">(원칙적으로 1회만 측정 허용)</span></li>
-<li><b>미지시료</b> : 원액은 <b>20~80 ppm</b>. 측정값이 <b>5~15 ppm 범위</b>에 들도록 희석 (희석·측정 횟수 제한 없음). 범위를 벗어나면 <span class="x">반드시 다시 희석</span></li>
-<li><b>희석배수</b> : 미지시료가 표준용액(1000 ppm)으로부터 몇 배 희석되었는지 계산</li>
-</ul>
-<h2>2. 분석그래프 작성 규칙</h2>
-<ul>
-<li>가로축 = 농도, 세로축 = 흡광도. 세로축 눈금(scale)은 측정값이 모두 들어가게 <b>직접 기록</b></li>
-<li>표준용액 값을 <b>점(·)</b>으로 찍고 각 점 옆에 <b>(농도, 흡광도)</b> 형식으로 기록</li>
-<li>자로 모든 점에 가까운 <b>일직선</b> 검량선 (꺾은선·곡선은 <span class="x">실격</span>)</li>
-<li>미지시료 흡광도 : 세로축에 <b>화살표(→)</b> + 값은 그래프용지 <b>왼쪽</b>에 기록 → 가로축과 평행한 <b>점선</b>을 검량선까지 → 접점에서 세로축과 평행한 <b>점선</b> → 가로축 아래 <b>화살표(↑)</b> + 농도 기록</li>
-<li>농도는 <b>소수 둘째자리까지</b> (0이어도 표기, 예 : 5.25, 6.30)</li>
-</ul>
-<h2>3. 답안 작성 기준 — 0점·감점</h2>
-<ul>
-<li><b>검은색 필기구만</b> 사용 (연필·유색·지워지는 펜은 <span class="x">0점</span>). 정정은 두 줄(=) 또는 수정테이프</li>
-<li>계산문제는 <b>계산과정</b>과 <b>답</b>을 모두 기재 (과정이 틀리거나 없으면 <span class="x">0점</span>)</li>
-<li>최종 답은 <b>소수 셋째자리에서 반올림 → 둘째자리</b> (잘못 반올림 <b>−5점</b>). 0이 되면 첫 유효숫자까지 (0.235 → 0.24, 0.0042 → 0.004)</li>
-<li>답에 <b>단위 없으면 0점</b> (문제에서 단위를 준 경우는 생략 가능)</li>
-<li>모든 값은 <b>문항 간 일치</b>해야 함. 불일치한 문항부터 이후 문항 <span class="x">0점</span></li>
-<li>미지시료 희석을 안 하거나 잘못해 표준 범위를 벗어나면 <b>문항 2, 3, 4</b> <span class="x">0점</span></li>
-</ul>
-<h2>4. 실격 사유</h2>
-<ul>
-<li>"1. 흡광도 측정" 값을 <b>감독위원 입회하에 기기 표시값 그대로</b> 적고 <b>즉시 확인 날인</b>을 받지 않은 경우</li>
-<li>흡광도 측정값을 임의로 고치거나 검량선에서 고의로 바꾼 경우 (날인된 값 수정 시 감독 확인 날인 필수)</li>
-<li>검량선을 직선이 아닌 꺾은선·곡선으로 그린 경우</li>
-<li>시간 안에 결과값(희석배수)을 제출하지 못한 경우, 복합형 전 과정에 응시하지 않은 경우</li>
-</ul>
-<h2>5. 감점 항목</h2>
-<table class="mt"><tr><th>항목</th><th>감점</th><th>항목</th><th>감점</th></tr>
-<tr><td>실험복 미착용·단추 열림·슬리퍼</td><td>−10</td><td>시약을 저울·바닥에 과도하게 흘림</td><td>−5</td></tr>
-<tr><td>기구 파손 (1회마다)</td><td>−10</td><td>세척·정리정돈 미흡</td><td>−5</td></tr>
-<tr><td>기구 재지급 (1회마다)</td><td>−10</td><td>반올림 오류</td><td>−5</td></tr></table>
-<h2>6. 지급재료</h2>
-<ul><li>KMnO<sub>4</sub> 표준용액 1,000 mg/L 100 mL · 흡수셀 10 mm(1회용) 5개 · 피펫 5 mL 1개 · 증류수 2 L · 견출지 5개 · 킴와이프스 10장 · 실험용 장갑</li>
-<li>기구는 시험 전 이상 유무를 확인한 시점부터 지급된 것으로 봄 → <b>받자마자 점검</b></li></ul>
-</div>
-<div class="page p2"><div class="in">
-<h1>국가기술자격 실기시험문제</h1>
-<table class="hd"><tr><th>자격종목</th><td>화학분석기능사</td><th>과제명</th><td>분광광도법</td></tr></table>
-<div class="bb">비번호 : </div>
+<div class="page sheet">
+<h1>화학분석기능사 모의 답안지</h1>
+<table class="hd2"><tr><th>종목</th><td>화학분석기능사</td><th>비번호</th><td></td><th>감독확인</th><td></td></tr></table>
+<div class="fr">
 <div class="q">1. 흡광도 측정</div>
-<table class="ab">
-<tr><td class="lb">농도( <b>ppm</b> )</td><td class="fv">0 (Blank)</td><td class="fv">5</td><td class="fv">10</td><td class="fv">15</td><td class="uk">미지시료<br>(최종값기재)</td></tr>
-<tr><td class="lb">흡광도값</td><td class="fv">${std[0]}</td><td class="fv">${std[1]}</td><td class="fv">${std[2]}</td><td class="fv">${std[3]}</td><td class="fv">${d.finalAbs.toFixed(3)}</td></tr>
-<tr class="in"><td class="lb">감독위원 확인</td><td>${seal}</td><td>${seal}</td><td>${seal}</td><td>${seal}</td><td>${seal}</td></tr>
+<table class="ab3">
+<colgroup><col style="width:15mm"><col><col><col><col><col style="width:6mm"><col style="width:16mm"><col style="width:21mm"></colgroup>
+<tr><td class="diag"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="#000" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg></td><td colspan="4">표준물질</td><td colspan="3">미지시료</td></tr>
+<tr><td>농도</td><td>Blank</td><td>5 ppm</td><td>10 ppm</td><td>15 ppm</td>${uk[0]}</tr>
+<tr><td>흡광도</td><td class="fv">${std[0]}</td><td class="fv">${std[1]}</td><td class="fv">${std[2]}</td><td class="fv">${std[3]}</td>${uk[1]}</tr>
+<tr><td colspan="5">감독확인 ${sealOnly}</td>${uk[2]}</tr>
+<tr><td colspan="8" class="nt">※ 미지시료의 흡광도가 표준용액 흡광도 범위를 벗어난 경우 감독위원 입회하에 다시 희석하여 측정하고, ①②③ 순서로 기재한 후 최종값을 기재함.</td></tr>
 </table>
-<div class="note">※ 미지시료의 흡광도 값이 표준용액의 흡광도 범위를 벗어난 경우 아래 공란에 감독위원의 입회하여 수험자가 직접 흡광도 값을 기재하고 최종값은 위 표에 쓰시오.</div>
-<table class="re">
-<tr><td>미지시료 흡광도 값</td><td>감독위원 확인</td><td>미지시료 흡광도 값</td><td>감독위원 확인</td></tr>
-${firstRow}
-</table>
-<div class="q">2. 분석그래프 작성</div>
+<div class="score"><span>채점란</span><b>득점</b><i></i></div>
 </div>
-<div class="gwrap">${sheetGraphSVG(d)}</div>
+<div class="fr g">
+<div class="q">2. 그래프 작성</div>
+<div class="gbox">${sheetGraphSVG(d)}</div>
+<div class="score"><span>채점란</span><b>득점</b><i></i></div>
 </div>
-<div class="page">
-<h1 style="visibility:hidden">국가기술자격 실기시험문제</h1>
-<table class="hd"><tr><th>자격종목</th><td>화학분석기능사</td><th>과제명</th><td>분광광도법</td></tr></table>
-<div class="q" style="margin-top:8mm">3. 그래프용지 하단에 기록된 검량선에 표시된 미지농도의 값을 쓰시오.</div>
-<div class="sub">(단, 농도단위를 기재하고, 소수점 둘째자리까지 기록하시오.)</div>
-<table class="r4"><tr><td>농도값 기재</td><td>흡광도값 기재</td></tr><tr class="v"><td class="fv">${d.finalConc.toFixed(2)} ppm</td><td class="fv">${d.finalAbs.toFixed(3)}</td></tr></table>
-<div class="q" style="margin-top:12mm">4. 지급된 미지시료가 표준용액으로부터 몇 배 희석되었는지 계산과정을 쓰고 정답란에 몇 배 희석되었는지 쓰시오.</div>
-<div class="sub">(단, 계산과정에서 소수점 발생 시 셋째자리에서 반올림하여 둘째 자리까지 기록하시오.)</div>
-<div class="calc">계산과정 :
+<div class="pno">답안지 2 - 1</div>
+</div>
+<div class="page sheet">
+<div class="fr frame">
+<div class="part">
+<div class="q">3. 그래프에서 구한 미지시료의 흡광도와 농도 값을 쓰시오.</div>
+<table class="r4"><tr><th>미지시료 흡광도</th><th>미지시료 농도</th></tr><tr class="v"><td class="fv">${d.finalAbs.toFixed(3)}</td><td class="fv">${d.finalConc.toFixed(2)} ppm</td></tr></table>
+<div class="score"><span>채점란</span><b>득점</b><i></i></div>
+</div>
+<div class="part p4">
+<div class="q">4. 지급된 미지시료가 표준용액으로부터 몇 배 희석되었는지 계산과정과 희석배수를 구하여 쓰시오.</div>
+<div class="calc">계산과정
 <div class="calc-l">
-미지시료 원액 농도 = ${d.finalConc.toFixed(2)} ppm × ${d.dil} = ${d.calcOrigConc.toFixed(2)} ppm<br>
-희석배수 = 1,000 ppm ÷ ${d.calcOrigConc.toFixed(2)} ppm = ${ratioRaw} ≒ ${d.finalRatio.toFixed(2)}
+${d.finalConc.toFixed(2)} ppm × ${d.dil} = ${d.calcOrigConc.toFixed(2)} ppm<br>
+1,000 ppm ÷ ${d.calcOrigConc.toFixed(2)} ppm = ${ratioRaw} ≒ ${d.finalRatio.toFixed(2)}
 </div></div>
 <div class="ans">답 :<span class="fv">${d.finalRatio.toFixed(2)}</span>배</div>
+<div class="score"><span>채점란</span><b>득점</b><i></i></div>
+</div>
+</div>
+<div class="pno">답안지 2 - 2</div>
 </div>
 </body></html>`;
   }
