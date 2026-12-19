@@ -23,39 +23,27 @@
       url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/woff2/PretendardVariable.woff2") format("woff2")}
 
 :root{
-  --paper:#eef1f4; --sheet:#ffffff; --ink:#17212b; --muted:#5b6773; --faint:#8b96a1;
-  --rule:#d3dae2; --rule-soft:#e6ebf0; --label:#f3f6f9; --head:#e3eaf2;
-  --accent:#1f3a5f; --accent-2:#2e6da4; --accent-ink:#ffffff; --accent-soft:#e3edf7;
-  --input:#fff3c8; --input-ink:#4d3a00; --input-focus:#d99a00; --fixed:#edf0f3;
-  --result:#e8f0f9; --warn:#c2410c; --warn-soft:#fdebdc; --bad:#b3261e; --bad-soft:#fbe4e2; --ok:#2c7a4b;
-  --grid-major:#b9c3cd; --grid-minor:#e3e8ed;
+  --paper:#f4f5f9; --sheet:#ffffff; --ink:#12141d; --muted:#5b6474; --faint:#8a93a3;
+  --rule:#e4e7ee; --rule-soft:#eef0f4; --label:#f6f7fa; --head:#eceef4;
+  --accent:#4f46e5; --accent-2:#4f46e5; --accent-ink:#ffffff; --accent-soft:#eef0ff;
+  --input:color-mix(in srgb,#4f46e5 5%,#fff); --input-ink:color-mix(in srgb,#4f46e5 80%,#12141d); --input-focus:#4f46e5; --fixed:#f1f2f5;
+  --result:#ffffff; --warn:#c2410c; --warn-soft:#fff1e8; --bad:#d92d20; --bad-soft:#fdecea; --ok:#0f8a5f;
+  --grid-major:#c3c8d2; --grid-minor:#e8eaf0;
   --kmno4:#8e1b78; --water:#7fb9e6; --rubber:#b5483d; --glass:#7d8a97; --glass-fill:rgba(160,180,200,.10);
-  --shadow:0 1px 2px rgba(23,33,43,.06),0 8px 24px rgba(23,33,43,.06);
+  --shadow:0 0 0 1px rgba(18,20,29,.04),0 2px 6px rgba(18,20,29,.04),0 12px 32px rgba(18,20,29,.06);
+  --sh1:0 1px 2px rgba(18,20,29,.06);
   --sans:"Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
   color-scheme:light;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --paper:#0f151b; --sheet:#161e26; --ink:#e4eaf0; --muted:#9aa7b3; --faint:#687582;
-    --rule:#2b3642; --rule-soft:#222c36; --label:#1b242d; --head:#20303f;
-    --accent:#8fb8e8; --accent-2:#6ea6e0; --accent-ink:#0c1620; --accent-soft:#1c2c3c;
-    --input:#3a3114; --input-ink:#f5dd98; --input-focus:#e0b53a; --fixed:#1d252e;
-    --result:#1a2836; --warn:#f0965a; --warn-soft:#3a2517; --bad:#ff8a7e; --bad-soft:#3a1d1b; --ok:#6fd49a;
-    --grid-major:#3b4754; --grid-minor:#222c36;
-    --kmno4:#c552ae; --water:#5f9fd0; --rubber:#d0665a; --glass:#8c9aa8; --glass-fill:rgba(160,180,200,.08);
-    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);
-    color-scheme:dark;
-  }
-}
 :root[data-theme="dark"]{
-  --paper:#0f151b; --sheet:#161e26; --ink:#e4eaf0; --muted:#9aa7b3; --faint:#687582;
-  --rule:#2b3642; --rule-soft:#222c36; --label:#1b242d; --head:#20303f;
-  --accent:#8fb8e8; --accent-2:#6ea6e0; --accent-ink:#0c1620; --accent-soft:#1c2c3c;
-  --input:#3a3114; --input-ink:#f5dd98; --input-focus:#e0b53a; --fixed:#1d252e;
-  --result:#1a2836; --warn:#f0965a; --warn-soft:#3a2517; --bad:#ff8a7e; --bad-soft:#3a1d1b; --ok:#6fd49a;
-  --grid-major:#3b4754; --grid-minor:#222c36;
+  --paper:#0b0d12; --sheet:#14161d; --ink:#eceef4; --muted:#a3acbb; --faint:#737d8f;
+  --rule:#262a35; --rule-soft:#1e222b; --label:#191c24; --head:#20232d;
+  --accent:#8f97ff; --accent-2:#8f97ff; --accent-ink:#0b0d12; --accent-soft:#222650;
+  --input:color-mix(in srgb,#8f97ff 8%,#14161d); --input-ink:#c7cbff; --input-focus:#8f97ff; --fixed:#1a1d25;
+  --result:#14161d; --warn:#fdba74; --warn-soft:#3a2517; --bad:#f87171; --bad-soft:#3a1d1b; --ok:#4ade80;
+  --grid-major:#3b4250; --grid-minor:#20242d;
   --kmno4:#c552ae; --water:#5f9fd0; --rubber:#d0665a; --glass:#8c9aa8; --glass-fill:rgba(160,180,200,.08);
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);
+  --shadow:0 0 0 1px #262a35; --sh1:none;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -202,6 +190,8 @@ table.x td.swap{animation:swapin .45s ease}
 .svg-mask.open .cover{display:none}
 .svg-mask:hover .cover rect{fill:var(--accent-soft)}
 .svg-mask:focus-visible .cover rect{stroke:var(--accent-2);stroke-width:2}
+.sheet-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:16px}
+.sheet-row span{color:var(--muted);font-size:14px;word-break:keep-all}
 .mask-hint{margin:0;padding:5px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:14px;font-weight:600}
 .empty-note{color:var(--faint);font-size:15px;margin:0}
 
@@ -274,25 +264,155 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
 .gb-h time{font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums}
 .gb-b{margin:0;font-size:15px;line-height:1.65;color:var(--ink);white-space:pre-wrap;word-break:break-word}
 .gb-empty{margin:12px 0;color:var(--faint);font-size:14.5px}
+
+/* ===== 2026-12 새 디자인: 왼쪽 메뉴 + 머리줄 + 작업 칸 (디자인 지침) ===== */
+body{font-size:14px;letter-spacing:-.01em}
+.wrap{display:flex;align-items:flex-start;min-height:100vh}
+.nside{position:sticky;top:0;width:224px;flex:none;height:100vh;display:flex;flex-direction:column;padding:16px 10px 12px 12px;border-right:1px solid var(--rule);background:var(--paper);z-index:45}
+.nbrand{display:flex;align-items:center;gap:10px;padding:2px 8px 20px;font-size:15px;letter-spacing:-.03em;white-space:nowrap}
+.nbrand b{font-weight:800}
+.nlogo{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);flex:none}
+.nlogo svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nlist.tabs{flex:1;display:flex;flex-direction:column;gap:2px;border:0;margin:0}
+.nv,.nv.tab{display:flex;align-items:center;gap:10px;width:100%;height:36px;padding:0 10px;margin:0;border:0;border-radius:9px;background:transparent;font-size:13.5px;font-weight:600;color:var(--muted);text-align:left;cursor:pointer}
+.nv svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nv span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nv:hover,.nv.tab:hover{background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink)}
+.nv.tab[aria-selected="true"]{background:var(--sheet);color:var(--ink);box-shadow:var(--sh1),0 0 0 1px var(--rule)}
+.nv[aria-selected="true"] svg{color:var(--accent)}
+.nfoot{display:flex;align-items:center;gap:2px;border-top:1px solid var(--rule);padding-top:10px}
+.nfoot .theme-btn{flex:none;width:36px;padding:0;justify-content:center}
+.mainc{flex:1;min-width:0}
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;height:56px;padding:0 16px 0 24px;gap:12px;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+h1.ptitle{font-size:17px;font-weight:800;letter-spacing:-.035em;margin:0;white-space:nowrap}
+.page{max-width:1400px;margin:0;padding:20px 24px 40px;gap:16px}
+.layout{grid-template-columns:380px minmax(0,1fr);gap:16px}
+.right-col,.left-col{gap:16px}
+
+/* 카드 */
+.panel{border:0;border-radius:14px;box-shadow:var(--shadow);padding:18px 20px}
+.panel h2{font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.panel-head{margin-bottom:12px;align-items:center}
+.sub-h{font-size:12px;font-weight:700;color:var(--faint);letter-spacing:.02em}
+#genHint,.gb-lead{display:none!important}
+
+/* 버튼·입력 */
+.btn{height:34px;padding:0 14px;border-radius:9px;border:1px solid var(--rule);font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:color-mix(in srgb,var(--ink) 22%,var(--rule));background:color-mix(in srgb,var(--ink) 3%,var(--sheet))}
+.btn.primary,.btn.primary:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);filter:none}
+.btn.primary:hover{background:color-mix(in srgb,var(--accent) 88%,#000)}
+.run-btn{height:42px;padding:0 14px}
+.btn:focus-visible,.seg button:focus-visible,.in:focus-visible,.mode-btn:focus-visible,.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mode-list{gap:4px}
+.mode-btn{align-items:center;padding:0 12px;height:40px;border-radius:9px;border:1px solid var(--rule);font-size:13.5px;font-weight:600}
+.mode-btn .n{font-size:12px;color:var(--faint)}
+.mode-btn:hover{background:color-mix(in srgb,var(--ink) 3%,var(--sheet));border-color:color-mix(in srgb,var(--ink) 18%,var(--rule))}
+.mode-btn.active,.mode-btn.bad.active{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--accent)}
+.mode-btn.active .n,.mode-btn.bad.active .n{color:var(--accent)}
+.reset-btn{border-style:solid;color:var(--muted);margin-bottom:16px}
+.field label,.field3 label{font-size:13.5px}
+.in,.gb-f input,.gb-f textarea{background:var(--input);border:1px solid color-mix(in srgb,var(--accent) 28%,var(--rule));color:var(--input-ink);font-weight:700;border-radius:9px;height:34px;padding:0 10px;font-size:14.5px}
+.gb-f textarea{height:auto;padding:8px 10px;font-weight:500}
+.gb-f input{font-weight:600}
+.in:hover,.gb-f input:hover,.gb-f textarea:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--rule))}
+.in:focus,.gb-f input:focus,.gb-f textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
+.in:disabled{background:var(--fixed);border-color:var(--rule);color:var(--muted);font-weight:500}
+.seg{border-radius:9px;background:color-mix(in srgb,var(--ink) 4%,var(--sheet));border-color:var(--rule);padding:3px}
+.seg button{border-radius:7px;padding:0 12px;height:28px;font-size:13px;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--sheet);color:var(--accent);box-shadow:var(--sh1),0 0 0 1px var(--rule)}
+.warn-msg{border-radius:9px;font-size:13px}
+
+/* 요구사항 */
+.req-list{font-size:13.5px}
+.req-list .tag{background:var(--accent-soft);color:var(--accent);border-radius:7px;font-size:12px}
+.req-list b{color:var(--ink)}
+.req-warn{background:transparent;padding:2px 0 0;color:var(--warn);font-size:12.5px}
+.req-formula{background:var(--label);border-radius:9px;font-size:13.5px}
+
+/* 표 */
+.scroll{border:1px solid var(--rule);border-radius:10px}
+table.x th,table.x td{padding:9px 10px;border-color:var(--rule-soft)}
+table.x td + td,table.x th + th,table.x tbody th + td{border-left-color:var(--rule-soft)}
+table.x thead th{background:color-mix(in srgb,var(--accent) 13%,var(--sheet));color:var(--ink);font-size:13px;font-weight:700}
+table.x thead th + th{border-left:1px solid color-mix(in srgb,var(--accent) 10%,var(--rule-soft))}
+table.x tbody th{background:color-mix(in srgb,var(--ink) 7%,var(--sheet));color:var(--ink);font-size:13.5px;font-weight:600}
+table.x td{background:var(--sheet);font-size:15px;color:var(--ink)}
+table.x td.out{box-shadow:inset 0 0 0 1px var(--bad)}
+.dil-note{font-size:13px}
+
+/* 검량선·결과 */
+.chart-eq{font-size:13.5px}
+.help{width:20px;height:20px;font-size:12px;border-color:var(--rule);color:var(--muted)}
+.help:hover,.help:focus-visible{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.help-tip{border:0;border-radius:12px;box-shadow:0 0 0 1px var(--rule),0 16px 40px rgba(18,20,29,.14);font-size:13px}
+.help-tip b{color:var(--ink)}
+.chart-caption{font-size:12px}
+.pill,.pill.ok,.pill.warn,.pill.info{background:transparent;padding:0;border-radius:0;font-size:13px;margin-bottom:12px;gap:7px}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.pill.info{color:var(--muted)}
+.side-note{font-size:13px}
+.calc-block{background:var(--label);border:0;border-radius:12px}
+.calc-block .label{font-size:12px;color:var(--faint)}
+.calc-lines{font-size:15px}
+.calc-lines .ans,.eqline .ans{color:var(--accent)}
+.mask{background:color-mix(in srgb,var(--ink) 7%,var(--sheet))}
+.mask::after{color:var(--accent);font-size:12px}
+.mask:hover{background:var(--accent-soft)}
+.mask-hint{background:transparent;padding:0;border-radius:0;color:var(--faint);font-size:12px;font-weight:500}
+.sheet-row span{font-size:12.5px;color:var(--faint)}
+
+/* 표준용액 제조 */
+.field3 .u{font-size:12.5px;color:var(--faint)}
+.preset > span{font-size:12px;color:var(--faint)}
+.steps button{border:0;border-radius:9px;font-size:13.5px;padding:8px 10px;background:transparent}
+.steps button:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.steps .no{width:22px;height:22px;font-size:12px}
+.steps button.now{background:var(--accent-soft)}
+.anim-ctl .btn{height:34px;padding:0 12px;font-size:13px}
+.ref-note{border:0;background:transparent;padding:0;color:var(--faint);font-size:12px;font-weight:500;margin:0 0 8px}
+.step-cap{border:0;border-radius:12px;font-size:14.5px}
+.step-cap b,.prep-how b,.eqline .why b{color:var(--ink)}
+.prep-how{background:var(--label);border-radius:12px;font-size:14px}
+.eqline{font-size:16px}
+.eqline .lab{font-size:12.5px;color:var(--faint)}
+.eqline .why{border-left:2px solid var(--rule);border-radius:0;background:transparent;font-size:13px}
+
+/* 방명록·창 */
+.gb-f{font-size:12.5px}
+.gb-list{border:1px solid var(--rule);border-radius:12px}
+.gb-note{font-size:12px}
+dialog{border:0;border-radius:18px;box-shadow:0 0 0 1px var(--rule),0 24px 64px rgba(18,20,29,.22)}
+.dlg h3{font-size:16px;font-weight:800;color:var(--ink)}
+.dlg p{font-size:14px}
+
+/* 좁은 화면 */
+@media (max-width:1100px){.nside{width:64px;padding:16px 8px}.nbrand b,.nv span{display:none}.nbrand{padding:2px 10px 20px}.nv,.nv.tab{justify-content:center;padding:0}.layout{grid-template-columns:1fr}}
+@media (max-width:640px){.wrap{display:block}.nside{position:sticky;width:auto;height:auto;flex-direction:row;align-items:center;padding:6px 8px;border-right:0;border-bottom:1px solid var(--rule)}.nbrand{display:none}.nlist.tabs{flex-direction:row}.nv span{display:inline}.nv.tab{width:auto;padding:0 10px}.nfoot{border:0;padding:0}.top{top:49px}.page{padding:14px 12px 32px}}
+/* 블로그에 넣은 사본: 메뉴를 위쪽 가로줄로, 고정 풀기 */
+html.embed .wrap{display:block}
+html.embed .nside{position:static;width:auto;height:auto;flex-direction:row;align-items:center;padding:6px 8px;border-right:0;border-bottom:1px solid var(--rule)}
+html.embed .nbrand{padding:0 12px 0 4px}
+html.embed .nlist.tabs{flex-direction:row}
+html.embed .nv span{display:inline}
+html.embed .nv.tab{width:auto;padding:0 10px}
+html.embed .nfoot{border:0;padding:0}
+html.embed .top{display:none}
 </style>
 </head>
 <body>
-<div class="page">
-
-  <header class="mast">
-    <div>
-      <p class="eyebrow">화학분석기능사 · 실기</p>
-      <h1>흡광도 검량선 연습</h1>
-      <p class="lede">KMnO₄ 표준용액 제조부터 검량선 작성, 미지시료의 표준용액(1,000 ppm) 대비 희석배수 계산까지 실기 과정을 연습하는 도구입니다. 노란 칸만 입력하면 됩니다.</p>
-    </div>
-    <button class="btn" id="themeBtn" type="button"></button>
-  </header>
-
-  <nav class="tabs" role="tablist">
-    <button class="tab" role="tab" type="button" data-tab="tabCurve" aria-selected="true">검량선 연습</button>
-    <button class="tab" role="tab" type="button" data-tab="tabPrep" aria-selected="false">표준용액 제조</button>
-    <button class="tab" role="tab" type="button" data-tab="tabGuest" aria-selected="false">방명록</button>
+<div class="wrap">
+<aside class="nside">
+  <div class="nbrand"><span class="nlogo"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V4M8 16l4-5 3 3 5-7"/></svg></span><b>흡광도 검량선</b></div>
+  <nav class="nlist tabs" role="tablist">
+    <button class="nv tab" role="tab" type="button" data-tab="tabCurve" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V4M7 17l12-10"/><circle cx="9" cy="15" r="1"/><circle cx="13" cy="12" r="1"/><circle cx="17" cy="9" r="1"/></svg><span>검량선 연습</span></button>
+    <button class="nv tab" role="tab" type="button" data-tab="tabPrep" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/></svg><span>표준용액 제조</span></button>
+    <button class="nv tab" role="tab" type="button" data-tab="tabGuest" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>방명록</span></button>
   </nav>
+  <div class="nfoot"><a class="nv" href="../" title="Chemnote 홈으로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg><span>Chemnote</span></a><button class="nv theme-btn" id="themeBtn" type="button" title="밝기"></button></div>
+</aside>
+<main class="mainc">
+<header class="top"><h1 class="ptitle" id="pageTitle">검량선 연습</h1></header>
+<div class="page">
 
   <section id="tabCurve" role="tabpanel">
   <div class="layout">
@@ -368,7 +488,7 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
                 <th>5</th>
                 <th>10</th>
                 <th>15</th>
-                <th>미지시료<br>(최종값)</th>
+                <th>미지시료 (최종값)</th>
               </tr>
             </thead>
             <tbody>
@@ -463,7 +583,7 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
             <button class="btn ghost" id="pReset" type="button">처음부터</button>
           </div>
         </div>
-        <p class="ref-note">※ 이해를 돕기 위한 참고 자료입니다. 실제 시험장의 실험 도구와 방법은 이와 다를 수 있으니 참고용으로만 활용해 주세요.</p>
+        <p class="ref-note">참고용 그림 — 실제 시험장의 도구·방법과 다를 수 있습니다.</p>
         <p class="step-cap" id="stepCap"></p>
         <div id="prepHolder"></div>
         <p class="chart-caption" id="toolNote"></p>
@@ -486,7 +606,6 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
   <section id="tabGuest" role="tabpanel" hidden>
   <section class="panel" aria-labelledby="gbTitle">
     <div class="panel-head"><h2 id="gbTitle">방명록</h2><button class="btn" id="gbReload" type="button">새로고침</button></div>
-    <p class="gb-lead">사용 후기, 오류 제보, "이런 기능이 있으면 좋겠다" 하는 <b>기능 제안</b>까지 무엇이든 자유롭게 남겨 주세요. 남겨 주신 의견은 계산기를 고칠 때 참고합니다.</p>
     <div class="gb">
       <form id="gbForm" autocomplete="off">
         <label class="gb-f">닉네임<input id="gbNick" maxlength="20" placeholder="20자까지"></label>
@@ -502,6 +621,8 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
     <p class="gb-note">링크는 남길 수 없고, 한 사람이 10분에 3개까지 쓸 수 있습니다. 남긴 글은 고치거나 지울 수 없으니 연락처 같은 개인정보는 적지 말아 주세요.</p>
   </section>
   </section>
+</div>
+</main>
 </div>
 
 <dialog id="confirmDialog" aria-labelledby="confirmTitle">
@@ -522,13 +643,16 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
 
   // ---------- 다크/밝은 모드 전환 ----------
   const themeBtn = $('#themeBtn');
-  const darkMq = window.matchMedia('(prefers-color-scheme: dark)');
+  // 처음엔 항상 밝은 모드 — 어두운 모드는 버튼으로 고를 때만
   function isDark() {
-    const t = document.documentElement.getAttribute('data-theme');
-    return t ? t === 'dark' : darkMq.matches;
+    return document.documentElement.getAttribute('data-theme') === 'dark';
   }
   function paintThemeBtn() {
-    themeBtn.textContent = isDark() ? '☀ 밝은 모드' : '☾ 다크 모드';
+    themeBtn.innerHTML = isDark()
+      ? '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+      : '<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+    themeBtn.title = isDark() ? '밝은 모드' : '어두운 모드';
+    themeBtn.setAttribute('aria-label', themeBtn.title);
   }
   themeBtn.addEventListener('click', () => {
     const next = isDark() ? 'light' : 'dark';
@@ -536,8 +660,12 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
     try { localStorage.setItem('absorbance-theme', next); } catch (e) {}
     paintThemeBtn();
   });
-  darkMq.addEventListener('change', paintThemeBtn);
   paintThemeBtn();
+  // 머리줄 제목 = 지금 고른 메뉴 이름
+  const setTitle = () => { const b = document.querySelector('.tab[aria-selected="true"]'); if (b) $('#pageTitle').textContent = b.textContent.trim(); };
+  $$('.tab').forEach(b => b.addEventListener('click', () => setTimeout(setTitle)));
+  window.addEventListener('DOMContentLoaded', setTitle);
+  if (window.parent !== window) document.documentElement.classList.add('embed');
 
   // ---------- 확인 창 ----------
   const dlg = $('#confirmDialog');
@@ -628,8 +756,12 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
     const finalRatio = round(rawRatio, 2);
 
     const token = ++procToken;
+    lastSheet = null;                     // 결과가 나오기 전엔 답안지를 만들지 않음
     const finish = (swapped) => {
       if (token !== procToken) return;   // 그사이 다른 모드를 눌렀거나 초기화함
+      // 답안지에 쓸 값 (모든 문항이 같은 숫자를 쓰도록 여기서 한 번만 정한다)
+      lastSheet = { std: std.slice(), finalAbs, dil: usedDilFactor, finalConc, calcOrigConc, rawRatio, finalRatio, reg,
+                    first: meta.isRedil && meta.altInfo ? meta.altInfo : null };
       renderMeasureTable(std, finalAbs, usedDilFactor, meta, finalConc, false, swapped);
       renderChart(xs, ys, reg, finalAbs, finalConc, meta.mode !== 'manual');
       renderReport(reg, finalAbs, finalConc, usedDilFactor, calcOrigConc, rawRatio, finalRatio, meta);
@@ -817,6 +949,7 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
   // ---------- reset ----------
   function resetAll() {
     procToken++;          // 진행 중인 재희석 교체를 취소
+    lastSheet = null;
     currentMode = null;
     modeBtns.forEach(b => b.classList.remove('active'));
     manualForm.hidden = true;
@@ -966,6 +1099,10 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
         <span></span><span>${m(step2)}</span>
         <span class="k ans">답 :</span><span class="ans">${m(fmt(finalRatio,2) + '배')}</span>
       </div>
+    </div>
+    <div class="sheet-row">
+      <button class="btn primary" id="sheetBtn" type="button">답안지 PDF 다운로드</button>
+      <span>공단 답안지 양식(A4 3쪽)에 이번 결과를 채운 PDF입니다.</span>
     </div>`;
 
     body.innerHTML = html;
@@ -980,6 +1117,264 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
   }
   document.addEventListener('click', toggleMask);
   document.addEventListener('keydown', toggleMask);
+
+  // ---------- 답안지 다운로드 ----------
+  // 공단 답안지 양식(화학분석기능사_실기_답안지.html)에 이번 결과를 채워 A4 3쪽 HTML로 내려받는다.
+  // 유의사항: 검은색만, 측정값은 기기 표시값 그대로, 농도는 소수 둘째 자리·단위 포함,
+  // 계산과정+답, 셋째 자리에서 반올림, 모든 문항 값 일치, 검량선은 일직선
+  let lastSheet = null;
+
+  function sheetGraphSVG(d) {
+    // 그래프용지 좌표 (mm): 가로 0~15 ppm → 14~171.5, 세로 0~0.3 A → 137~11
+    const X0 = 14, X1 = 171.5, Y0 = 137, Y1 = 11;
+    const gx = c => X0 + c / 15 * (X1 - X0), gy = a => Y0 - a / 0.3 * (Y0 - Y1);
+    let g = '';
+    const ln = (x1, y1, x2, y2, c, w, extra = '') => `<line x1="${x1.toFixed(2)}" y1="${y1.toFixed(2)}" x2="${x2.toFixed(2)}" y2="${y2.toFixed(2)}" stroke="${c}" stroke-width="${w}"${extra}/>`;
+    // 모눈: 가는선 2.1 mm, 중간선 10.5 mm, 굵은선(5 ppm·0.05 A)
+    for (let x = X0 + 2.1; x < X1 - 0.01; x += 2.1) if (Math.abs(((x - X0) / 10.5) - Math.round((x - X0) / 10.5)) > .01) g += ln(x, Y1, x, Y0, '#aaa', .09);
+    for (let y = Y0 - 2.1; y > Y1 + 0.01; y -= 2.1) if (Math.abs(((Y0 - y) / 10.5) - Math.round((Y0 - y) / 10.5)) > .01) g += ln(X0, y, X1, y, '#aaa', .09);
+    for (let k = 1; k < 15; k++) if (k % 5) g += ln(X0 + k * 10.5, Y1, X0 + k * 10.5, Y0, '#555', .18);
+    for (let k = 1; k < 12; k++) if (k % 2) g += ln(X0, Y0 - k * 10.5, X1, Y0 - k * 10.5, '#555', .18);
+    for (let k = 0; k <= 3; k++) g += ln(X0 + k * 52.5, Y1, X0 + k * 52.5, Y0, '#000', .32);
+    for (let k = 0; k <= 6; k++) g += ln(X0, Y0 - k * 21, X1, Y0 - k * 21, '#000', .32);
+    g += ln(X0, Y1, X0, Y0, '#000', .5) + ln(X0, Y0, X1, Y0, '#000', .5);
+
+    const ua = d.finalAbs, uc = d.finalConc;
+    const inGraph = uc >= 0 && uc <= 15 && ua >= 0 && ua <= 0.3;
+    // 눈금 숫자 (미지시료 표시와 겹치는 것은 비움)
+    [0, 5, 10, 15].forEach(c => {
+      g += ln(gx(c), Y0, gx(c), Y0 + 1.8, '#000', .35);
+      if (!(inGraph && Math.abs(gx(c) - gx(uc)) < 6)) g += `<text x="${gx(c).toFixed(2)}" y="143" text-anchor="middle">${c}</text>`;
+    });
+    [0.1, 0.2, 0.3].forEach(a => {
+      g += ln(12.2, gy(a), 14, gy(a), '#000', .35);
+      if (!(inGraph && Math.abs(gy(a) - gy(ua)) < 4)) g += `<text x="11.5" y="${(gy(a) + 1.4).toFixed(2)}" text-anchor="end">${a.toFixed(1)}</text>`;
+    });
+    g += `<text x="171.5" y="148.5" text-anchor="end">농도(ppm)</text><text x="12" y="6" text-anchor="start">흡광도(A)</text>`;
+
+    // 검량선: 모든 점에 가까운 일직선 (최소제곱 직선을 용지 안에서 자름)
+    const r = d.reg;
+    let ax = 0, ay = r.intercept, bx = 15, by = r.slope * 15 + r.intercept;
+    if (ay < 0) { ax = -r.intercept / r.slope; ay = 0; }
+    if (by > 0.3) { bx = (0.3 - r.intercept) / r.slope; by = 0.3; }
+    g += ln(gx(ax), gy(ay), gx(bx), gy(by), '#000', .45);
+
+    // 표준용액 점(·)과 (농도, 흡광도)
+    [0, 5, 10, 15].forEach((c, i) => {
+      const a = d.std[i];
+      g += `<circle cx="${gx(c).toFixed(2)}" cy="${gy(a).toFixed(2)}" r="0.9" fill="#000"/>`;
+      const right = i < 3;
+      g += `<text x="${(gx(c) + (right ? 1.8 : -1.8)).toFixed(2)}" y="${(gy(a) - 2).toFixed(2)}" text-anchor="${right ? 'start' : 'end'}" font-size="3.3">(${c}, ${a.toFixed(3)})</text>`;
+    });
+
+    // 미지시료: 세로축 화살표(→)와 값(용지 왼쪽) → 가로 점선 → 접점 → 세로 점선 → 가로축 아래 화살표(↑)와 농도
+    if (inGraph) {
+      const py = gy(ua), px = gx(uc);
+      const dash = ' stroke-dasharray="1.6 1.1"';
+      g += ln(X0, py, px, py, '#000', .3, dash) + ln(px, py, px, Y0, '#000', .3, dash);
+      g += `<text x="13.4" y="${(py + 1.3).toFixed(2)}" text-anchor="end" font-size="3.6" font-weight="700">(${ua.toFixed(3)})→</text>`;
+      g += `<text x="${px.toFixed(2)}" y="141.6" text-anchor="middle" font-size="4" font-weight="700">↑</text>`;
+      g += `<text x="${px.toFixed(2)}" y="146.4" text-anchor="middle" font-size="3.6" font-weight="700">(${uc.toFixed(2)})</text>`;
+    }
+    // 모눈(157.5 mm)이 A4 가로 가운데에 오도록 좌우에 같은 26 mm 자리를 두고(왼쪽은 눈금·미지시료 값),
+    // 종이 폭 전체를 쓰는 칸 안에 가운데 놓는다. 음수 여백은 PDF 변환(html2canvas)에서 어긋나 쓰지 않는다.
+    return `<svg class="grid" viewBox="-12 0 209.5 150" style="display:block;width:209.5mm;height:150mm;margin:0 auto" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard Variable,Noto Sans KR,Malgun Gothic,sans-serif" font-size="3.8" fill="#000">${g}</svg>`;
+  }
+
+  function buildAnswerSheet(d) {
+    const seal = '<span class="sg">Chemnote</span> (인)';
+    const std = d.std.map(v => v.toFixed(3));
+    const firstRow = d.first
+      ? `<tr><td class="fv">${d.first.abs.toFixed(3)}</td><td>${seal}</td><td></td><td>(인)</td></tr>`
+      : `<tr><td></td><td>(인)</td><td></td><td>(인)</td></tr>`;
+    const ratioRaw = isFinite(d.rawRatio) ? d.rawRatio.toFixed(3) : '—';
+    return `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>화학분석기능사 실기 흡광도 검량선 연습 | Chemnote</title>
+<meta name="description" content="화학분석기능사 실기 KMnO₄ 표준용액 제조(메스피펫·부피 플라스크·큐벳) 과정을 애니메이션으로 보고, 흡광도로 검량선을 그려 미지시료 농도와 희석배수를 계산하는 무료 연습 도구.">
+<link rel="canonical" href="https://chemnote.github.io/absorbance/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chemnote.github.io/absorbance/">
+<meta property="og:title" content="화학분석기능사 실기 흡광도 검량선 연습 | Chemnote">
+<meta property="og:description" content="화학분석기능사 실기 KMnO₄ 표준용액 제조(메스피펫·부피 플라스크·큐벳) 과정을 애니메이션으로 보고, 흡광도로 검량선을 그려 미지시료 농도와 희석배수를 계산하는 무료 연습 도구.">
+<style>
+@page{size:A4 portrait;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e9e9;font-family:'Noto Sans KR','Malgun Gothic',sans-serif;color:#000}
+.page{width:210mm;height:297mm;margin:10mm auto;background:#fff;padding:16mm 18mm;position:relative;box-shadow:0 0 6px rgba(0,0,0,.25);page-break-after:always;overflow:hidden}
+.page:last-child{page-break-after:auto}
+h1{text-align:center;font-size:20pt;font-weight:500;letter-spacing:2px;margin:0 0 7mm}
+table{border-collapse:collapse;width:100%}
+td,th{border:1px solid #000;font-weight:400;text-align:center;font-size:10.5pt;padding:1.6mm 1mm}
+table.hd{border:2px solid #000;margin-bottom:2mm} table.hd th,table.hd td{font-size:11.5pt;padding:2mm 1mm;width:25%}
+.bb{font-size:11pt;margin:1mm 0 4mm}
+.q{font-size:11pt;margin:5mm 0 2.5mm}
+.sub{font-size:10pt;margin:-1mm 0 3mm 6mm;line-height:1.6}
+.note{font-size:10pt;line-height:1.6;margin:2.5mm 0}
+.note.small{font-size:9.5pt;margin-top:1.5mm}
+table.ab td{height:9mm} table.ab td.lb{width:24mm} table.ab td.uk{width:26mm;font-size:9.5pt;line-height:1.3}
+table.ab tr.in td{height:7mm;font-size:9.5pt}
+table.re td{height:7mm;font-size:10pt}
+.gwrap{margin-top:3mm}
+table.r4 td{height:9mm} table.r4 tr.v td{height:16mm}
+.calc{font-size:11pt;margin:6mm 0 0 8mm;height:95mm}
+.ans{font-size:11pt;margin-left:8mm}
+.ans span{display:inline-block;width:40mm;border-bottom:1px solid #000;margin:0 2mm}
+/* 기재한 값: 검은색, 조금 굵게 */
+.fv{font-weight:700;font-size:11.5pt}
+table.r4 tr.v td.fv{font-size:14pt}
+.sg{font-style:italic;font-weight:600;letter-spacing:.3px;font-size:8.5pt}
+table.ab tr.in td,table.re td{white-space:nowrap}
+.gwrap{margin-top:2mm;width:210mm}
+.page.p2{padding-left:0;padding-right:0}
+.p2 .in{padding:0 18mm}
+.calc-l{margin:3mm 0 0 6mm;line-height:2.1;font-weight:600;font-size:11.5pt}
+.ans span.fv{text-align:center}
+.guide h1{font-size:17pt;margin-bottom:2mm}.guide .src{text-align:center;font-size:9pt;color:#444;margin-bottom:5mm}
+.guide h2{font-size:11.5pt;margin:4.5mm 0 1.5mm;padding:1mm 2mm;border-left:4px solid #000;background:#f2f2f2}
+.guide ul{margin:0;padding-left:5mm}.guide li{font-size:9.6pt;line-height:1.55;margin:0.6mm 0}
+.guide b{font-weight:700}.guide .x{font-weight:700;text-decoration:underline}
+.guide table.mt td,.guide table.mt th{font-size:9pt;padding:1mm}.guide table.mt th{background:#f2f2f2;font-weight:600}
+@media print{body{background:#fff} .page{margin:0;box-shadow:none}}
+</style></head><body>
+<div class="page guide">
+<h1>수험자 필독 — 분광광도법 작업형</h1>
+<div class="src">공단 공개문제(2025.02.25.) 중 꼭 알아야 할 부분 발췌 · 시험시간 2시간</div>
+<h2>1. 해야 할 일 (요구사항)</h2>
+<ul>
+<li><b>Calibration</b> : 파장 <b>540 nm</b> 확인, 순수(희석용)로 <b>100 %T 또는 0.0000 A</b> 확인</li>
+<li><b>표준용액</b> : KMnO<sub>4</sub> 1000 ppm → <b>blank, 5, 10, 15 ppm</b>을 100 mL 부피플라스크로 제조 후 흡광도 측정 <span class="x">(원칙적으로 1회만 측정 허용)</span></li>
+<li><b>미지시료</b> : 원액은 <b>20~80 ppm</b>. 측정값이 <b>5~15 ppm 범위</b>에 들도록 희석 (희석·측정 횟수 제한 없음). 범위를 벗어나면 <span class="x">반드시 다시 희석</span></li>
+<li><b>희석배수</b> : 미지시료가 표준용액(1000 ppm)으로부터 몇 배 희석되었는지 계산</li>
+</ul>
+<h2>2. 분석그래프 작성 규칙</h2>
+<ul>
+<li>가로축 = 농도, 세로축 = 흡광도. 세로축 눈금(scale)은 측정값이 모두 들어가게 <b>직접 기록</b></li>
+<li>표준용액 값을 <b>점(·)</b>으로 찍고 각 점 옆에 <b>(농도, 흡광도)</b> 형식으로 기록</li>
+<li>자로 모든 점에 가까운 <b>일직선</b> 검량선 (꺾은선·곡선은 <span class="x">실격</span>)</li>
+<li>미지시료 흡광도 : 세로축에 <b>화살표(→)</b> + 값은 그래프용지 <b>왼쪽</b>에 기록 → 가로축과 평행한 <b>점선</b>을 검량선까지 → 접점에서 세로축과 평행한 <b>점선</b> → 가로축 아래 <b>화살표(↑)</b> + 농도 기록</li>
+<li>농도는 <b>소수 둘째자리까지</b> (0이어도 표기, 예 : 5.25, 6.30)</li>
+</ul>
+<h2>3. 답안 작성 기준 — 0점·감점</h2>
+<ul>
+<li><b>검은색 필기구만</b> 사용 (연필·유색·지워지는 펜은 <span class="x">0점</span>). 정정은 두 줄(=) 또는 수정테이프</li>
+<li>계산문제는 <b>계산과정</b>과 <b>답</b>을 모두 기재 (과정이 틀리거나 없으면 <span class="x">0점</span>)</li>
+<li>최종 답은 <b>소수 셋째자리에서 반올림 → 둘째자리</b> (잘못 반올림 <b>−5점</b>). 0이 되면 첫 유효숫자까지 (0.235 → 0.24, 0.0042 → 0.004)</li>
+<li>답에 <b>단위 없으면 0점</b> (문제에서 단위를 준 경우는 생략 가능)</li>
+<li>모든 값은 <b>문항 간 일치</b>해야 함. 불일치한 문항부터 이후 문항 <span class="x">0점</span></li>
+<li>미지시료 희석을 안 하거나 잘못해 표준 범위를 벗어나면 <b>문항 2, 3, 4</b> <span class="x">0점</span></li>
+</ul>
+<h2>4. 실격 사유</h2>
+<ul>
+<li>"1. 흡광도 측정" 값을 <b>감독위원 입회하에 기기 표시값 그대로</b> 적고 <b>즉시 확인 날인</b>을 받지 않은 경우</li>
+<li>흡광도 측정값을 임의로 고치거나 검량선에서 고의로 바꾼 경우 (날인된 값 수정 시 감독 확인 날인 필수)</li>
+<li>검량선을 직선이 아닌 꺾은선·곡선으로 그린 경우</li>
+<li>시간 안에 결과값(희석배수)을 제출하지 못한 경우, 복합형 전 과정에 응시하지 않은 경우</li>
+</ul>
+<h2>5. 감점 항목</h2>
+<table class="mt"><tr><th>항목</th><th>감점</th><th>항목</th><th>감점</th></tr>
+<tr><td>실험복 미착용·단추 열림·슬리퍼</td><td>−10</td><td>시약을 저울·바닥에 과도하게 흘림</td><td>−5</td></tr>
+<tr><td>기구 파손 (1회마다)</td><td>−10</td><td>세척·정리정돈 미흡</td><td>−5</td></tr>
+<tr><td>기구 재지급 (1회마다)</td><td>−10</td><td>반올림 오류</td><td>−5</td></tr></table>
+<h2>6. 지급재료</h2>
+<ul><li>KMnO<sub>4</sub> 표준용액 1,000 mg/L 100 mL · 흡수셀 10 mm(1회용) 5개 · 피펫 5 mL 1개 · 증류수 2 L · 견출지 5개 · 킴와이프스 10장 · 실험용 장갑</li>
+<li>기구는 시험 전 이상 유무를 확인한 시점부터 지급된 것으로 봄 → <b>받자마자 점검</b></li></ul>
+</div>
+<div class="page p2"><div class="in">
+<h1>국가기술자격 실기시험문제</h1>
+<table class="hd"><tr><th>자격종목</th><td>화학분석기능사</td><th>과제명</th><td>분광광도법</td></tr></table>
+<div class="bb">비번호 : </div>
+<div class="q">1. 흡광도 측정</div>
+<table class="ab">
+<tr><td class="lb">농도( <b>ppm</b> )</td><td class="fv">0 (Blank)</td><td class="fv">5</td><td class="fv">10</td><td class="fv">15</td><td class="uk">미지시료<br>(최종값기재)</td></tr>
+<tr><td class="lb">흡광도값</td><td class="fv">${std[0]}</td><td class="fv">${std[1]}</td><td class="fv">${std[2]}</td><td class="fv">${std[3]}</td><td class="fv">${d.finalAbs.toFixed(3)}</td></tr>
+<tr class="in"><td class="lb">감독위원 확인</td><td>${seal}</td><td>${seal}</td><td>${seal}</td><td>${seal}</td><td>${seal}</td></tr>
+</table>
+<div class="note">※ 미지시료의 흡광도 값이 표준용액의 흡광도 범위를 벗어난 경우 아래 공란에 감독위원의 입회하여 수험자가 직접 흡광도 값을 기재하고 최종값은 위 표에 쓰시오.</div>
+<table class="re">
+<tr><td>미지시료 흡광도 값</td><td>감독위원 확인</td><td>미지시료 흡광도 값</td><td>감독위원 확인</td></tr>
+${firstRow}
+</table>
+<div class="q">2. 분석그래프 작성</div>
+</div>
+<div class="gwrap">${sheetGraphSVG(d)}</div>
+</div>
+<div class="page">
+<h1 style="visibility:hidden">국가기술자격 실기시험문제</h1>
+<table class="hd"><tr><th>자격종목</th><td>화학분석기능사</td><th>과제명</th><td>분광광도법</td></tr></table>
+<div class="q" style="margin-top:8mm">3. 그래프용지 하단에 기록된 검량선에 표시된 미지농도의 값을 쓰시오.</div>
+<div class="sub">(단, 농도단위를 기재하고, 소수점 둘째자리까지 기록하시오.)</div>
+<table class="r4"><tr><td>농도값 기재</td><td>흡광도값 기재</td></tr><tr class="v"><td class="fv">${d.finalConc.toFixed(2)} ppm</td><td class="fv">${d.finalAbs.toFixed(3)}</td></tr></table>
+<div class="q" style="margin-top:12mm">4. 지급된 미지시료가 표준용액으로부터 몇 배 희석되었는지 계산과정을 쓰고 정답란에 몇 배 희석되었는지 쓰시오.</div>
+<div class="sub">(단, 계산과정에서 소수점 발생 시 셋째자리에서 반올림하여 둘째 자리까지 기록하시오.)</div>
+<div class="calc">계산과정 :
+<div class="calc-l">
+미지시료 원액 농도 = ${d.finalConc.toFixed(2)} ppm × ${d.dil} = ${d.calcOrigConc.toFixed(2)} ppm<br>
+희석배수 = 1,000 ppm ÷ ${d.calcOrigConc.toFixed(2)} ppm = ${ratioRaw} ≒ ${d.finalRatio.toFixed(2)}
+</div></div>
+<div class="ans">답 :<span class="fv">${d.finalRatio.toFixed(2)}</span>배</div>
+</div>
+</body></html>`;
+  }
+
+  function sheetFileName(ext) {
+    const now = new Date(), p = n => String(n).padStart(2, '0');
+    return `화학분석기능사_실기_답안지_${now.getFullYear()}${p(now.getMonth() + 1)}${p(now.getDate())}_${p(now.getHours())}${p(now.getMinutes())}.${ext}`;
+  }
+  function saveBlob(blob, name) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+  // PDF 라이브러리는 버튼을 누를 때만 불러온다 (html2canvas: 화면 → 그림, jsPDF: 그림 → A4 PDF)
+  const PDF_LIBS = ['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+                    'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
+  let pdfLibsReady = null;
+  function loadPdfLibs() {
+    if (!pdfLibsReady) {
+      pdfLibsReady = Promise.all(PDF_LIBS.map(src => new Promise((ok, fail) => {
+        const s = document.createElement('script');
+        s.src = src; s.onload = ok; s.onerror = () => fail(new Error(src));
+        document.head.appendChild(s);
+      }))).catch(e => { pdfLibsReady = null; throw e; });
+    }
+    return pdfLibsReady;
+  }
+
+  async function downloadAnswerSheet() {
+    if (!lastSheet) return;
+    const btn = $('#sheetBtn');
+    const html = buildAnswerSheet(lastSheet);
+    const label = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'PDF 만드는 중…'; }
+    let frame = null;
+    try {
+      await loadPdfLibs();
+      // 화면 밖 A4 폭 틀에 답안지를 그린 뒤 쪽마다 그림으로 떠서 PDF에 붙인다
+      frame = document.createElement('iframe');
+      frame.style.cssText = 'position:fixed;left:-10000px;top:0;width:230mm;height:320mm;border:0';
+      document.body.appendChild(frame);
+      await new Promise(ok => { frame.onload = ok; frame.srcdoc = html.replace('</style>', 'body{background:#fff}.page{margin:0 0 4mm;box-shadow:none}</style>'); });
+      const doc = frame.contentDocument;
+      if (doc.fonts && doc.fonts.ready) await doc.fonts.ready;
+      const pdf = new window.jspdf.jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
+      const pages = [...doc.querySelectorAll('.page')];
+      for (let i = 0; i < pages.length; i++) {
+        const canvas = await window.html2canvas(pages[i], { scale: 2.5, backgroundColor: '#ffffff', logging: false });
+        if (i) pdf.addPage();
+        pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 210, 297);
+      }
+      saveBlob(pdf.output('blob'), sheetFileName('pdf'));
+    } catch (e) {
+      // 인터넷이 안 되면 PDF 라이브러리를 못 불러온다 → 같은 답안지를 HTML로 내려받는다 (인쇄 → PDF로 저장 가능)
+      alert('PDF를 만들 수 없어 HTML 답안지로 내려받습니다. (인터넷 연결이 필요합니다)\n열어서 인쇄 → "PDF로 저장"을 고르면 PDF가 됩니다.');
+      saveBlob(new Blob(['﻿' + html], { type: 'text/html;charset=utf-8' }), sheetFileName('html'));
+    } finally {
+      if (frame) frame.remove();
+      if (btn) { btn.disabled = false; btn.textContent = label; }
+    }
+  }
+  document.addEventListener('click', e => { if (e.target.closest('#sheetBtn')) downloadAnswerSheet(); });
 
   renderEmptyChart();
 })();
@@ -1532,7 +1927,5 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
   });
 })();
 </script>
-
-<a href="../" aria-label="Chemnote 홈으로" style="position:fixed;left:12px;bottom:12px;z-index:40;font:600 13px/1 'IBM Plex Sans KR','Malgun Gothic',system-ui,sans-serif;padding:8px 12px;border-radius:999px;background:rgba(23,33,43,.82);color:#fff;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)">← Chemnote</a>
 </body>
 </html>
