@@ -18,37 +18,25 @@
 <style>
 /* 레이아웃: 연소 공기량 계산기와 같은 '계산 시트' 체계 — 좌(입력) · 중(3D + 결과) · 우(해설), 좁으면 한 줄 */
 :root{
-  --paper:#eef1f4; --sheet:#ffffff; --ink:#17212b; --muted:#5b6773; --faint:#8b96a1;
-  --rule:#d3dae2; --rule-soft:#e6ebf0; --label:#f3f6f9; --head:#e3eaf2;
-  --accent:#1f3a5f; --accent-2:#2e6da4; --accent-ink:#ffffff; --accent-soft:#e3edf7;
-  --input:#fff3c8; --input-ink:#4d3a00; --input-focus:#d99a00;
-  --result:#e8f0f9; --warn:#c2410c; --warn-soft:#fdebdc;
-  --sky:#f6f8fa; --ground:#dfe5eb;
-  --shadow:0 1px 2px rgba(23,33,43,.06),0 8px 24px rgba(23,33,43,.06);
+  --paper:#f4f5f9; --sheet:#ffffff; --ink:#12141d; --muted:#5b6474; --faint:#8a93a3;
+  --rule:#e4e7ee; --rule-soft:#eceef3; --label:#f6f7fa; --head:#e4e3fb; --hcol:#eeeff1; --line-in:#dfe2ea;
+  --accent:#4f46e5; --accent-2:#4f46e5; --accent-ink:#ffffff; --accent-soft:#eef0ff;
+  --input:#f6f6fe; --input-ink:#3f38b8; --input-focus:#4f46e5; --input-line:#d4d2f8;
+  --result:#f7f8fb; --warn:#c2410c; --warn-soft:#fdebdc;
+  --sky:#fafbfd; --ground:#e3e6ee;
+  --shadow:0 0 0 1px rgba(18,20,29,.04),0 2px 6px rgba(18,20,29,.04),0 12px 32px rgba(18,20,29,.06);
   --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
   --sans:"Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
   color-scheme:light;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --paper:#0f151b; --sheet:#161e26; --ink:#e4eaf0; --muted:#9aa7b3; --faint:#687582;
-    --rule:#2b3642; --rule-soft:#222c36; --label:#1b242d; --head:#20303f;
-    --accent:#8fb8e8; --accent-2:#6ea6e0; --accent-ink:#0c1620; --accent-soft:#1c2c3c;
-    --input:#3a3114; --input-ink:#f5dd98; --input-focus:#e0b53a;
-    --result:#1a2836; --warn:#f0965a; --warn-soft:#3a2517;
-    --sky:#121a21; --ground:#1d2731;
-    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);
-    color-scheme:dark;
-  }
-}
 :root[data-theme="dark"]{
-  --paper:#0f151b; --sheet:#161e26; --ink:#e4eaf0; --muted:#9aa7b3; --faint:#687582;
-  --rule:#2b3642; --rule-soft:#222c36; --label:#1b242d; --head:#20303f;
-  --accent:#8fb8e8; --accent-2:#6ea6e0; --accent-ink:#0c1620; --accent-soft:#1c2c3c;
-  --input:#3a3114; --input-ink:#f5dd98; --input-focus:#e0b53a;
-  --result:#1a2836; --warn:#f0965a; --warn-soft:#3a2517;
-  --sky:#121a21; --ground:#1d2731;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);
+  --paper:#0b0d12; --sheet:#14161d; --ink:#eceef4; --muted:#a3acbb; --faint:#737d8f;
+  --rule:#262a35; --rule-soft:#1f232c; --label:#181b23; --head:#262a52; --hcol:#1e2028; --line-in:#2e3442;
+  --accent:#8f97ff; --accent-2:#8f97ff; --accent-ink:#0b0d12; --accent-soft:#222650;
+  --input:#191c2c; --input-ink:#b9beff; --input-focus:#8f97ff; --input-line:#3a3f6e;
+  --result:#181b23; --warn:#fdba74; --warn-soft:#3a2517;
+  --sky:#101218; --ground:#1d212b;
+  --shadow:0 0 0 1px #262a35;
   color-scheme:dark;
 }
 
@@ -199,18 +187,69 @@ table.t td code{font-family:var(--mono);font-size:12px}
 mark{background:var(--input);color:var(--input-ink);padding:0 3px;border-radius:3px}
 .foot{margin:0;font-size:12px;color:var(--faint);text-align:center}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+/* ── 2026-12 새 디자인 (디자인 지침) ── */
+body{letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.top{position:sticky;top:0;z-index:40;height:56px;display:flex;align-items:center;gap:12px;padding:0 20px;background:color-mix(in srgb,var(--paper) 82%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--rule)}
+.top .logo{width:28px;height:28px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none}
+:root[data-theme="dark"] .top .logo{color:#0b0d12}
+.top .logo svg{width:17px;height:17px}
+.top h1{font-size:17px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .sp{flex:1}
+.tbtn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border:0;background:none;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600;color:var(--muted)}
+.tbtn:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.tbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{padding-block:18px 40px;gap:14px}
+.bar>label{font-size:12px;font-weight:600;color:var(--faint)}
+.btn{height:34px;padding:0 12px;border:1px solid var(--line-in);border-radius:9px;font-weight:600;background:var(--sheet)}
+.btn:hover{border-color:color-mix(in srgb,var(--ink) 22%,var(--line-in))}
+.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,transparent);color:var(--accent)}
+.btn:focus-visible,.seg button:focus-visible,input:focus-visible,select:focus-visible,.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel{border:0;border-radius:14px}
+.panel h2{font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.panel-head p{display:none}
+.glabel{font-size:12px;font-weight:600;letter-spacing:0;color:var(--faint)}
+.crow label{font-weight:600}
+.cin input{border:1px solid var(--input-line);border-radius:8px;font-weight:700;color:var(--input-ink);background:var(--input);height:30px}
+.cin input:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--input-line))}
+.cin input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+input[type=range],.chk input{accent-color:var(--accent)}
+.seg,.tabs{border:0;background:color-mix(in srgb,var(--ink) 6%,var(--sheet));border-radius:10px}
+.seg button[aria-pressed="true"],.tabs button[aria-pressed="true"]{background:var(--sheet);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(18,20,29,.12)}
+:root[data-theme="dark"] .seg button[aria-pressed="true"],:root[data-theme="dark"] .tabs button[aria-pressed="true"]{background:#262a35}
+.toggles button{height:28px;padding:0 11px;border-color:var(--line-in);font-weight:600}
+.toggles button[aria-pressed="true"]{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.vhint{border:0;border-radius:8px;box-shadow:var(--shadow);color:var(--faint)}
+.ramp{border:0}
+.big{border-radius:12px;border:1px solid var(--rule)}
+.big .hint{border:0;padding:0;font-weight:600;color:var(--accent)}
+.big .cap{font-weight:700;color:var(--ink)}
+.pill{background:var(--accent-soft);border:0;color:var(--accent);font-size:12px;padding:2px 9px}
+.vals b.main,.pair .num,.big .val{color:var(--ink);font-weight:700}
+.tip{border:0;border-radius:16px;box-shadow:0 0 0 1px rgba(18,20,29,.06),0 18px 48px rgba(18,20,29,.18)}
+:root[data-theme="dark"] .tip{box-shadow:0 0 0 1px #262a35,0 18px 48px rgba(0,0,0,.5)}
+.tip .t,.epanes h3,.card .cname{color:var(--ink);font-weight:800}
+.kv th{background:var(--hcol);color:var(--ink);font-weight:600}
+.card{border:0;border-radius:12px}
+table.t{border-collapse:separate;border-spacing:0;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+table.t th,table.t td{border:0;border-right:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft)}
+table.t tr>*:last-child{border-right:0}
+table.t tr:last-child>*{border-bottom:0}
+table.t th{background:var(--head);color:var(--ink);font-weight:700;white-space:nowrap}
+table.t td:first-child{background:var(--hcol);color:var(--ink);font-weight:600}
+mark{background:var(--accent-soft);color:var(--accent);font-weight:700}
+@media (max-width:640px){ .top{padding:0 14px} .top .tbtn span{display:none} }
 </style>
 
 </head>
 <body>
+<header class="top">
+  <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V11h4v10M3 21h18"/><path d="M9 9c2-3 5-3 7-1s5 1 6-1"/></svg></span>
+  <h1>가우시안 확산식 3D 시뮬레이터</h1>
+  <span class="sp"></span>
+  <a class="tbtn" href="../" aria-label="Chemnote 홈으로" title="Chemnote 홈으로" style="text-decoration:none"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg><span>Chemnote</span></a><button class="tbtn" id="themeBtn" type="button" title="밝게 / 어둡게"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>화면 밝기</span></button>
+</header>
 <div class="wrap">
-  <header class="mast">
-    <div>
-      <p class="eyebrow">대기오염 · 확산 모델링</p>
-      <h1>가우시안 확산식 3D 시뮬레이터</h1>
-      <p class="lede">굴뚝에서 나온 오염물질이 x·y·z 공간에 퍼지는 모습을 보면서, 원하는 지점의 농도를 가우시안 식으로 계산합니다.</p>
-    </div>
-  </header>
 
   <div class="bar">
     <label>문제 불러오기</label>
@@ -234,7 +273,7 @@ mark{background:var(--input);color:var(--input-ink);padding:0 3px;border-radius:
 
       <div class="viewport">
         <canvas id="scene" aria-label="x·y·z 3차원 공간에 그려진 연기 확산 애니메이션"></canvas>
-        <div class="vhint">드래그 = 회전</div>
+        <div class="vhint" title="축척은 x·y·z가 서로 다릅니다(연직 방향 과장). 계산값은 입력한 수치 그대로이며, 그림은 이해를 돕기 위한 표현입니다.">드래그 = 회전</div>
       </div>
 
       <div class="legend">
@@ -312,7 +351,6 @@ mark{background:var(--input);color:var(--input-ink);padding:0 3px;border-radius:
     </aside>
   </div>
 
-  <p class="foot">축척은 x·y·z가 서로 다릅니다(연직 방향 과장). 계산값은 입력한 수치 그대로이며, 그림은 이해를 돕기 위한 표현입니다.</p>
 </div>
 
 <script>
@@ -1406,6 +1444,16 @@ refresh(); dirty=false;   // 첫 화면 값을 프레임 시작 전에 채움
 requestAnimationFrame(frame);
 })();
 
+/* 화면 밝기: 처음엔 항상 밝게, 버튼으로 고른 것만 기억 */
+(function(){
+  const K="gauss3d-theme", root=document.documentElement, embed=/[?&]embed\b/.test(location.search);
+  let t="light"; try{ if(!embed && localStorage.getItem(K)==="dark") t="dark"; }catch(e){}
+  root.setAttribute("data-theme",t);
+  const b=document.getElementById("themeBtn");
+  if(embed && b) b.hidden=true;
+  b && b.addEventListener("click",()=>{ t=root.getAttribute("data-theme")==="dark"?"light":"dark"; root.setAttribute("data-theme",t); try{localStorage.setItem(K,t);}catch(e){} });
+})();
+
 /* 블로그 등에 iframe으로 넣었을 때: ?embed면 밝은 테마 고정, 홈 버튼 숨김, 높이를 부모 창에 알림 */
 (function(){
   if(window.parent===window) return;
@@ -1418,7 +1466,5 @@ requestAnimationFrame(frame);
 })();
 </script>
 
-
-<a href="../" aria-label="Chemnote 홈으로" style="position:fixed;left:12px;bottom:12px;z-index:40;font:600 13px/1 'IBM Plex Sans KR','Malgun Gothic',system-ui,sans-serif;padding:8px 12px;border-radius:999px;background:rgba(23,33,43,.82);color:#fff;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)">← Chemnote</a>
 </body>
 </html>
