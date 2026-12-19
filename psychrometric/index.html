@@ -10,29 +10,25 @@
 <meta property="og:url" content="https://chemnote.github.io/psychrometric/">
 <meta property="og:title" content="습공기 상태 계산기 · 습공기선도 | Chemnote">
 <meta property="og:description" content="건구온도·습구온도·절대습도·상대습도·엔탈피 중 두 값으로 노점, 수증기분압, 비체적, 밀도, 불쾌지수까지 계산하고 습공기선도에 상태점을 표시하는 무료 계산기.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<script>try{var t=localStorage.getItem('humid-air-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <style>
 :root{
-  --bg:#EEF3F4; --surface:#FFFFFF; --surface2:#F5F8F9; --ink:#15212B; --muted:#5A6B77; --line:#D3DDE1;
-  --heat:#C0492B; --heat-soft:#F7E3DC; --wet:#1E5F86; --wet-soft:#DCEAF3;
-  --grid:#E2E9EC; --grid2:#C7D3D8; --ok:#2E7D4F; --warn:#B7791F; --bad:#B83A3A;
-  --sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --bg:#0F171C; --surface:#172229; --surface2:#1C2931; --ink:#E4ECEF; --muted:#94A6B1; --line:#2C3C45;
-    --heat:#F08A6C; --heat-soft:#3A241E; --wet:#6DB3DE; --wet-soft:#1B3242;
-    --grid:#22313A; --grid2:#33454F; --ok:#5CC08A; --warn:#E3B04F; --bad:#EF7676;
-  }
+  --bg:#f4f5f9; --surface:#ffffff; --surface2:#f7f8fb; --ink:#12141d; --muted:#5b6474; --faint:#8a93a3; --line:#e4e7ee; --field:#dfe2ea;
+  --accent:#4f46e5; --accent-soft:#eef0ff;
+  --heat:#c2410c; --heat-soft:#fbeee6; --wet:#2563eb; --wet-soft:#e8effd;
+  --grid:#eceef3; --grid2:#cfd4de; --ok:#0f8a5f; --warn:#c2410c; --bad:#d92d20;
+  --shadow:0 0 0 1px rgba(18,20,29,.04),0 2px 6px rgba(18,20,29,.04),0 12px 32px rgba(18,20,29,.06);
+  --sans:"Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  --mono:"Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif;
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#0F171C; --surface:#172229; --surface2:#1C2931; --ink:#E4ECEF; --muted:#94A6B1; --line:#2C3C45;
-  --heat:#F08A6C; --heat-soft:#3A241E; --wet:#6DB3DE; --wet-soft:#1B3242;
-  --grid:#22313A; --grid2:#33454F; --ok:#5CC08A; --warn:#E3B04F; --bad:#EF7676;
+  --bg:#0b0d12; --surface:#14161d; --surface2:#1a1d26; --ink:#eceef4; --muted:#a3acbb; --faint:#737d8f; --line:#262a35; --field:#2e3442;
+  --accent:#8f97ff; --accent-soft:#222650;
+  --heat:#fdba74; --heat-soft:#33241a; --wet:#7aa7ff; --wet-soft:#1b2540;
+  --grid:#1f232d; --grid2:#343a48; --ok:#4ade80; --warn:#fdba74; --bad:#f87171;
+  --shadow:0 0 0 1px #262a35;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5}
@@ -142,23 +138,121 @@ math .t{color:var(--heat)} math .w{color:var(--wet)}
 .twocol{display:flex;flex-wrap:wrap;gap:12px}
 .twocol > div{flex:1 1 280px;min-width:0}
 @media (max-width:420px){.row{grid-template-columns:88px minmax(0,1fr) 88px;gap:6px}.pill{font-size:.66rem;padding:2px 6px}}
+
+/* ===== 2026-12 새 디자인: 왼쪽 메뉴 + 머리줄 + 작업 칸 ===== */
+body{font-size:14px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.app{display:flex;align-items:flex-start;min-height:100vh}
+.nside{position:sticky;top:0;width:224px;flex:none;height:100vh;display:flex;flex-direction:column;padding:16px 10px 12px 12px;border-right:1px solid var(--line);background:var(--bg)}
+.nbrand{display:flex;align-items:center;gap:10px;padding:2px 8px 20px;font-size:15px;letter-spacing:-.03em;white-space:nowrap}
+.nbrand b{font-weight:800}
+.nlogo{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--accent);color:#fff;flex:none}
+.nlogo svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nlist{flex:1;display:flex;flex-direction:column;gap:2px}
+.nv{display:flex;align-items:center;gap:10px;width:100%;height:36px;padding:0 10px;border:0;border-radius:9px;background:transparent;font:600 13.5px var(--sans);color:var(--muted);text-align:left;text-decoration:none;cursor:pointer}
+.nv svg,.nlogo svg{min-width:0}
+.nv svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nv span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nv:hover{background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink)}
+.nv[aria-current="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.nv[aria-current="true"] svg{color:var(--accent)}
+.nfoot{display:flex;align-items:center;gap:2px;border-top:1px solid var(--line);padding-top:10px}
+.nfoot .nv{flex:1}
+.nfoot .theme-btn{flex:none;width:36px;padding:0;justify-content:center}
+.mainc{flex:1;min-width:0}
+header.top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:12px;height:56px;margin:0;padding:0 20px 0 24px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.ptitle{margin:0 auto 0 0;font-size:17px;font-weight:800;letter-spacing:-.035em;white-space:nowrap}
+.alt{background:transparent;border:0;padding:0;gap:8px;font-size:13px;color:var(--muted);white-space:nowrap}
+.alt input{width:84px;height:32px;padding:4px 10px}
+.alt b{font-family:var(--sans);font-weight:700;color:var(--ink)}
+.alt .tsep{width:1px;height:18px;background:var(--line);margin:0 4px}
+.wrap{max-width:1320px;margin:0;padding:20px 24px 48px}
+@media (min-width:881px){.grid{grid-template-columns:minmax(0,440px) minmax(0,1fr)}}
+.phead h2{white-space:nowrap}
+@media (max-width:640px){.phead h2{white-space:normal}}
+.panel,.formulas{background:var(--surface);border:0;border-radius:14px;box-shadow:var(--shadow)}
+.panel{padding:20px 22px 18px}
+.panel h2,.phead h2{font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.formulas summary h2{font-size:14.5px;font-weight:800}
+.sumhint,.mcnote{display:none}
+.hint{font-size:12.5px;color:var(--faint)}
+.hint.err{color:var(--bad);font-weight:600}
+.tsel{font-size:12px;color:var(--faint)}
+.tseg,.cseg{background:color-mix(in srgb,var(--ink) 6%,var(--surface));border-radius:999px;padding:3px}
+.tseg button,.cseg button{border-radius:999px;font:600 12.5px var(--sans);color:var(--muted);padding:5px 12px}
+.tseg button[aria-pressed="true"],.cseg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(18,20,29,.12)}
+:root[data-theme="dark"] .tseg button[aria-pressed="true"],:root[data-theme="dark"] .cseg button[aria-pressed="true"]{background:var(--grid2)}
+.tseg button:focus-visible,.cseg button:focus-visible,.pick:focus-visible,input:focus-visible,.formulas summary:focus-visible{outline:2px solid var(--accent)}
+/* 상태값 줄: 머리열 = 옅은 회색 이름 칸, 고른 값 = 인디고 입력 칸 */
+.rows{gap:4px}
+.row{padding:3px 0;border-radius:0}
+.row[data-kind].on{background:transparent}
+.pick{border:0;border-radius:9px;height:34px;padding:0 12px;background:color-mix(in srgb,var(--ink) 7%,var(--surface));font:600 13.5px var(--sans);color:var(--ink)}
+.pick:hover{background:color-mix(in srgb,var(--ink) 11%,var(--surface))}
+.pick{white-space:nowrap}
+@media (max-width:420px){.row{grid-template-columns:96px minmax(0,1fr) 68px}.pick{padding:0 8px;gap:6px;font-size:12.5px}#outputs .name{padding:0 8px;font-size:12.5px;white-space:nowrap}}
+.pick::before{width:10px;height:10px;border:1.5px solid var(--faint)}
+.row[data-kind].on .pick{border:0;font-weight:700}
+.row[data-kind].on .pick::before{background:var(--accent);border-color:var(--accent)}
+input{font:600 14px var(--sans);height:34px;border:1px solid var(--field);border-radius:9px;background:var(--surface);color:var(--ink)}
+input[readonly]{background:transparent;border-color:transparent;font-weight:500}
+.row.on input,.alt input{background:color-mix(in srgb,var(--accent) 5%,var(--surface));border-color:color-mix(in srgb,var(--accent) 28%,var(--field));color:color-mix(in srgb,var(--accent) 80%,var(--ink));font-weight:700}
+.row.on input:hover,.alt input:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--field))}
+.row.on input:focus,.alt input:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
+.row .unit{font:12px var(--sans);color:var(--faint)}
+.sep{border-top:1px solid var(--line);font-size:12px;font-weight:700;letter-spacing:0;color:var(--faint);margin:14px 0 6px}
+#outputs .name{display:flex;align-items:center;height:32px;padding:0 12px;border-radius:9px;background:color-mix(in srgb,var(--ink) 7%,var(--surface));font-weight:600;font-size:13.5px;color:var(--ink)}
+.val{font:600 14px var(--sans);color:var(--ink)}
+/* 불쾌지수 등급: 색 알약 대신 점 + 글자 */
+.pill{position:relative;padding:0 0 0 13px;border-radius:0;font:600 12px var(--sans);-webkit-background-clip:text!important;background-clip:text!important;color:transparent}
+.pill::before{content:"";position:absolute;left:0;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:inherit;-webkit-background-clip:border-box!important;background-clip:border-box!important}
+/* 표: 머리행 = 인디고 13 %, 머리열 = 글자 7 % */
+.mcwrap,.ctable,.pairs{border-radius:10px}
+.mcwrap{border:1px solid var(--line)}
+.mct th,.ctable th,.pairs th{background:color-mix(in srgb,var(--accent) 13%,var(--surface));color:var(--ink);font:700 12.5px var(--sans);letter-spacing:0;white-space:nowrap}
+.mct td{border-bottom-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.mct td.name{background:color-mix(in srgb,var(--ink) 7%,var(--surface));color:var(--ink);font-weight:600}
+.mct td.r{font:700 14px var(--sans)}
+.mct td.u,.mct td.f{font-family:var(--sans);color:var(--faint);font-size:12.5px}
+.ctable,.pairs{border:1px solid var(--line);border-collapse:separate;border-spacing:0;overflow:hidden}
+.ctable td:first-child,.pairs td:first-child{background:color-mix(in srgb,var(--ink) 7%,var(--surface));color:var(--ink);font-weight:600}
+.ctable tr:last-child td,.pairs tr:last-child td{border-bottom:0}
+.fcard{background:var(--surface2);border:0;border-radius:12px}
+.fcard h3{font-weight:700}
+.consts span{border:0;background:color-mix(in srgb,var(--ink) 6%,var(--surface));font-family:var(--sans)}
+.glabel{font-size:12px;letter-spacing:0;color:var(--faint);border-bottom-color:var(--line)}
+.legend{font-size:12px;color:var(--faint)}
+.mcsteps{font-size:12.5px}
+svg text{font-family:var(--sans)}
+@media (max-width:1100px){.nside{width:64px;padding:16px 8px}.nbrand b,.nv span{display:none}.nbrand{padding:2px 10px 20px}.nv{justify-content:center;padding:0}.nfoot{flex-direction:column}}
+@media (max-width:640px){.app{display:block}.nside{position:sticky;top:0;z-index:30;width:auto;height:auto;flex-direction:row;align-items:center;padding:6px 8px;border-right:0;border-bottom:1px solid var(--line)}.nbrand{display:none}.nlist{flex-direction:row}.nfoot{border:0;padding:0;flex-direction:row}.nv{width:36px}header.top{top:49px;height:auto;min-height:52px;flex-wrap:wrap;padding:8px 14px;gap:6px}.alt{flex-wrap:wrap;white-space:normal}.wrap{padding:14px 12px 40px}.panel{padding:16px 14px}}
 </style>
 </head>
 <body>
 
-<div class="wrap">
-<header>
-  <div>
-    <h1>습공기 상태 계산기</h1>
-    <p class="sub">상태값 두 개를 고르면 나머지를 모두 계산하고 습공기선도 위에 표시합니다.</p>
+<div class="app">
+<nav class="nside" aria-label="메뉴">
+  <div class="nbrand"><span class="nlogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3 4 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 2.5-6 5.5-10z"/></svg></span><b>습공기 계산기</b></div>
+  <div class="nlist">
+    <a class="nv" href="#sec-calc" data-sec="sec-calc" aria-current="true" title="상태 계산"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg><span>상태 계산</span></a>
+    <a class="nv" href="#sec-mc" data-sec="sec-mc" title="McCabe 습도 항목"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 9.5h17M3.5 15h17M9.5 9.5V20"/></svg><span>McCabe 습도 항목</span></a>
+    <a class="nv" href="#formulas" data-sec="formulas" title="사용한 식"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>사용한 식</span></a>
   </div>
-  <label class="alt" for="alt">해발고도
+  <div class="nfoot"><a class="nv" href="../" title="Chemnote 홈으로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg><span>Chemnote</span></a>
+    <button class="theme-btn nv" type="button" id="b-theme" aria-label="다크 모드로 바꾸기" title="다크 모드로 바꾸기"></button>
+  </div>
+</nav>
+<div class="mainc">
+<header class="top">
+  <h1 class="ptitle">습공기 상태 계산기</h1>
+  <label class="alt" for="alt" title="해발고도에 따라 대기압이 바뀝니다">해발고도
     <input id="alt" type="number" value="0" step="10" inputmode="decimal"> m
+    <span class="tsep"></span>
     <span>대기압 <b id="patm">101325</b> Pa</span>
   </label>
 </header>
+<div class="wrap">
 
-<div class="grid">
+<div class="grid" id="sec-calc">
   <section class="panel" aria-label="상태값">
     <div class="phead">
       <h2>입력 · 두 개 선택</h2>
@@ -194,7 +288,7 @@ math .t{color:var(--heat)} math .w{color:var(--wet)}
   </section>
 </div>
 
-<section class="panel mc" aria-label="단위조작 습도 항목">
+<section class="panel mc" id="sec-mc" aria-label="단위조작 습도 항목">
   <div class="phead">
     <h2>단위조작(McCabe) 습도 항목</h2>
     <span class="mcnote" id="mcNote"></span>
@@ -345,6 +439,8 @@ math .t{color:var(--heat)} math .w{color:var(--wet)}
   </div>
   </div>
 </details>
+</div>
+</div>
 </div>
 
 <script>
@@ -720,9 +816,25 @@ function draw(S){
 }
 $('alt').addEventListener('input',calc);
 applyTU();applyChartMode();syncSel();calc();
+
+/* ---------- 밝기 전환 (처음엔 항상 밝은 모드) · 왼쪽 메뉴 ---------- */
+(function(){
+  const html=document.documentElement, btn=document.getElementById('b-theme');
+  const MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  const SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+  const isDark=()=>html.getAttribute('data-theme')==='dark';
+  const label=()=>{const t=isDark()?'밝은 모드로 바꾸기':'다크 모드로 바꾸기';btn.innerHTML=isDark()?SUN:MOON;btn.title=t;btn.setAttribute('aria-label',t);};
+  btn.addEventListener('click',()=>{const n=isDark()?'light':'dark';html.setAttribute('data-theme',n);try{localStorage.setItem('humid-air-theme',n);}catch(e){}label();});
+  label();
+  const links=[...document.querySelectorAll('.nlist .nv')];
+  const mark=id=>links.forEach(a=>a.setAttribute('aria-current',a.dataset.sec===id));
+  links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=document.getElementById(a.dataset.sec);
+    if(a.dataset.sec==='formulas')s.open=true;
+    const y=s.getBoundingClientRect().top+window.scrollY-(window.innerWidth<=640?120:72);
+    window.scrollTo({top:a.dataset.sec==='sec-calc'?0:y,behavior:'smooth'});mark(a.dataset.sec);}));
+  window.addEventListener('scroll',()=>{let cur='sec-calc';links.forEach(a=>{const s=document.getElementById(a.dataset.sec);if(s.getBoundingClientRect().top<innerHeight*0.45)cur=a.dataset.sec;});mark(cur);},{passive:true});
+})();
 </script>
 
-
-<a href="../" aria-label="Chemnote 홈으로" style="position:fixed;left:12px;bottom:12px;z-index:40;font:600 13px/1 'IBM Plex Sans KR','Malgun Gothic',system-ui,sans-serif;padding:8px 12px;border-radius:999px;background:rgba(23,33,43,.82);color:#fff;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)">← Chemnote</a>
 </body>
 </html>
